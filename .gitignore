@@ -36,3 +36,8 @@ artifacts/industry_validation/*-stub/
 artifacts/industry_validation/DRYRUN*/
 artifacts/industry_validation/RESUMETEST/
 artifacts/industry_validation/LATEST
+
+# A run is committed when it FINISHES, not while it is in flight: a partial
+# run staged mid-campaign is noise, and the final commit carries everything.
+artifacts/industry_validation/*/
+!artifacts/industry_validation/.gitkeep
