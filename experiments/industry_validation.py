@@ -304,6 +304,47 @@ class Progress:
 # --------------------------------------------------------------------------
 
 
+def spend_on_disk(run: "RunDir") -> dict[str, dict]:
+    """Per-provider consumption already recorded for this run.
+
+    A budget has to hold across the WHOLE campaign and across resumes, but
+    `build_router` is called once per placement and once per recovery -- about
+    378 times for the full matrix -- and each call built fresh `ProviderState`
+    objects whose `requests` and `usd` started at zero. So a 350-call cap was
+    really "350 calls per placement", which is no cap at all: the campaign had
+    spent 1776 Gemini calls against a 350 cap before this was noticed, and the
+    $5 total cap had the same scope, since `FallbackRouter.spend()` sums its
+    own states.
+
+    The run's invocation log is the one authority that survives both a rebuilt
+    router and a stopped process, so the counters are seeded from it.
+    """
+    out: dict[str, dict] = {}
+    path = run.calls
+    if not path.exists():
+        return out
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError:
+            continue                 # a killed process can truncate the tail
+        for attempt in record.get("attempts", []):
+            name = attempt.get("provider")
+            if not name:
+                continue
+            slot = out.setdefault(name, {"requests": 0, "usd": 0.0,
+                                         "prompt_tokens": 0,
+                                         "output_tokens": 0})
+            slot["requests"] += 1
+            slot["usd"] += attempt.get("usd", 0.0) or 0.0
+            slot["prompt_tokens"] += attempt.get("prompt_tokens", 0) or 0
+            slot["output_tokens"] += attempt.get("output_tokens", 0) or 0
+    return out
+
+
 def build_router(config: dict, scenario: ArchScenario, run: RunDir,
                  key_prefix: str, ledger: CallLedger) -> FallbackRouter:
     """A router whose assigned route follows the architecture's own spec."""
@@ -345,6 +386,19 @@ def build_router(config: dict, scenario: ArchScenario, run: RunDir,
         if name in router.states:
             router.states[name] = ProviderState(
                 limits=ProviderLimits.from_dict(name, limits))
+
+    # Carry this run's existing consumption into the fresh states, so a cap
+    # means what it says across the whole campaign and across a resume rather
+    # than resetting on every placement. See `spend_on_disk`.
+    already = spend_on_disk(run)
+    for name, slot in already.items():
+        state = router.states.get(name)
+        if state is None:
+            continue
+        state.requests += slot["requests"]
+        state.usd += slot["usd"]
+        state.prompt_tokens += slot["prompt_tokens"]
+        state.output_tokens += slot["output_tokens"]
     return router
 
 
