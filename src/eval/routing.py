@@ -49,7 +49,7 @@ from src.common.retry import Retryable
 
 __all__ = [
     "PRICES", "ProviderLimits", "ProviderState", "CallRecord", "CallLedger",
-    "FallbackRouter", "AllProvidersFailed", "classify",
+    "FallbackRouter", "AllProvidersFailed", "classify", "CALL_UNSERVED",
 ]
 
 # --------------------------------------------------------------------------
@@ -99,6 +99,17 @@ TRANSIENT = "transient"          # retry this provider
 OVER_QUOTA = "over_quota"        # provider is done for now; fall back
 PROVIDER_DOWN = "provider_down"  # auth, missing key, model gone; fall back
 CALL_INVALID = "call_invalid"    # bad request, safety block; do NOT fall back
+# This provider cannot serve THIS call, but it is healthy. Fall back at once
+# without opening its circuit, and do not retry it: the outcome is a function
+# of the prompt, so a second attempt on the same provider returns the same
+# thing.
+#
+# The case that put this here: Gemini answered `finishReason=MAX_TOKENS` with
+# an empty body, which `src/common/llm.py` raises as a bare `LLMError`. That
+# was classified CALL_INVALID, which deliberately does not fall back -- so a
+# unit FAILED mid-campaign where another provider would have answered it. A
+# truncated output is not a malformed request.
+CALL_UNSERVED = "call_unserved"
 
 
 def classify(exc: BaseException) -> tuple[str, float | None, str]:
@@ -118,6 +129,11 @@ def classify(exc: BaseException) -> tuple[str, float | None, str]:
         if any(k in text for k in ("api key", "unauthorized", "permission",
                                    "forbidden", "401", "403")):
             return PROVIDER_DOWN, None, str(exc)[:200]
+        # An output budget spent on nothing, or a reply this provider simply
+        # did not produce. Healthy provider, unservable call: hand it on.
+        if any(k in text for k in ("max_tokens", "empty response",
+                                   "no candidates", "finishreason")):
+            return CALL_UNSERVED, None, str(exc)[:200]
         return CALL_INVALID, None, str(exc)[:200]
     return CALL_INVALID, None, f"{name}: {str(exc)[:160]}"
 
@@ -581,6 +597,10 @@ class FallbackRouter:
                         record.outcome = "failed"
                         self.ledger.add(record)
                         raise
+                    if category == CALL_UNSERVED:
+                        # Healthy provider, unservable call. Next provider, and
+                        # no circuit break: a later call may well succeed here.
+                        break
                     if category in (OVER_QUOTA, PROVIDER_DOWN):
                         state.mark_unavailable()
                         if provider not in self.degraded:

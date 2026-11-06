@@ -19,6 +19,7 @@ from src.common.retry import Retryable
 from src.eval.routing import (
     AllProvidersFailed,
     CALL_INVALID,
+    CALL_UNSERVED,
     CallLedger,
     FallbackRouter,
     OVER_QUOTA,
@@ -345,6 +346,70 @@ class TestExhaustedRetriesAndTotalFailure(unittest.TestCase):
         self.assertEqual(loc.calls, 0, "a bad request was sent to a second "
                                        "provider")
         self.assertEqual(r.ledger.records[-1].outcome, "failed")
+
+
+class TestAProviderThatCannotServeThisCall(unittest.TestCase):
+    """Gemini answering MAX_TOKENS with an empty body cost a real unit.
+
+    `src/common/llm.py` raises that as a bare `LLMError`, which was classified
+    CALL_INVALID -- a category that deliberately does not fall back, because a
+    malformed request would be refused by every provider too. A truncated
+    output is not a malformed request: another model with another output budget
+    may answer it. Observed mid-campaign on
+    A-parallel-research--small--20260917 [CausalLine], which FAILED rather than
+    completing on local.
+    """
+
+    def test_max_tokens_with_an_empty_body_is_not_call_invalid(self) -> None:
+        category, _retry, _why = classify(
+            LLMError("empty response, finishReason=MAX_TOKENS"))
+        self.assertEqual(category, CALL_UNSERVED)
+        self.assertNotEqual(category, CALL_INVALID)
+
+    def test_it_falls_back_and_the_unit_still_completes(self) -> None:
+        gem = Fake("gemini", LLMError("empty response, finishReason=MAX_TOKENS"),
+                   fail_times=99)
+        loc = Fake("local")
+        r = router({"gemini": gem, "local": loc}, {"a": "gemini"})
+        r.active_agent = "a"
+        out = r.generate("p")                   # must NOT raise
+        self.assertTrue(out.text.startswith("local:"))
+        rec = r.ledger.records[-1]
+        self.assertEqual(rec.outcome, "ok")
+        self.assertTrue(rec.fallback_occurred)
+        self.assertEqual(rec.error_type, CALL_UNSERVED)
+
+    def test_it_does_not_retry_the_same_provider(self) -> None:
+        """The outcome is a function of the prompt, so a second attempt on the
+        same provider returns the same truncation."""
+        gem = Fake("gemini", LLMError("empty response, finishReason=MAX_TOKENS"),
+                   fail_times=99)
+        r = router({"gemini": gem, "local": Fake("local")}, {"a": "gemini"})
+        r.active_agent = "a"
+        r.generate("p")
+        self.assertEqual(gem.calls, 1)
+
+    def test_it_does_not_open_the_providers_circuit(self) -> None:
+        """A later call may well succeed there, so the provider stays in play."""
+        gem = Fake("gemini", LLMError("empty response, finishReason=MAX_TOKENS"),
+                   fail_times=1)
+        r = router({"gemini": gem, "local": Fake("local")}, {"a": "gemini"})
+        r.active_agent = "a"
+        r.generate("p")                          # falls back to local
+        ok, why = r.states["gemini"].available()
+        self.assertTrue(ok, f"gemini was taken out of play: {why}")
+        out = r.generate("p")                    # and is used again
+        self.assertTrue(out.text.startswith("gemini:"))
+        self.assertFalse(r.ledger.records[-1].fallback_occurred)
+
+    def test_a_genuinely_malformed_request_still_does_not_fall_back(self) -> None:
+        gem = Fake("gemini", LLMError("HTTP 400: invalid argument"), 99)
+        loc = Fake("local")
+        r = router({"gemini": gem, "local": loc}, {"a": "gemini"})
+        r.active_agent = "a"
+        with self.assertRaises(LLMError):
+            r.generate("p")
+        self.assertEqual(loc.calls, 0)
 
 
 class TestBudgetAndSpendCaps(unittest.TestCase):
