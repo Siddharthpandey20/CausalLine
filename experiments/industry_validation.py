@@ -797,6 +797,128 @@ def render_summary(summary: dict) -> str:
     return "\n".join(out)
 
 
+def live_status(run: "RunDir", config: dict) -> str:
+    """Progress from the records on disk, so it never touches the campaign.
+
+    Every number here is counted rather than estimated: units from the
+    checkpoint ledger, rate and remaining time from that ledger's own
+    timestamps, provider usage and spend from the invocation log.
+    """
+    from datetime import datetime
+
+    expected = len(plan(config)) * len(config["methods"])
+    units: list[dict] = []
+    if run.units.exists():
+        for line in run.units.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                units.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass                     # a killed process truncates the tail
+    ok = [u for u in units if u.get("status") == "ok"]
+    done = len(ok)
+
+    stamps = []
+    for unit in ok:
+        try:
+            stamps.append(datetime.fromisoformat(unit["at"]))
+        except Exception:                # noqa: BLE001
+            pass
+    rate = None
+    eta_h = None
+    elapsed_h = 0.0
+    if len(stamps) >= 2:
+        stamps.sort()
+        span = (stamps[-1] - stamps[0]).total_seconds()
+        elapsed_h = span / 3600
+        if span > 0:
+            rate = (len(stamps) - 1) / span
+            if rate > 0:
+                eta_h = (expected - done) / rate / 3600
+
+    lines = ["", "=" * 70,
+             "INDUSTRY VALIDATION  --  " + run.root.name, "=" * 70]
+    width = 44
+    filled = int(width * done / expected) if expected else 0
+    lines.append("  [" + "#" * filled + "." * (width - filled) + "] "
+                 + str(done) + "/" + str(expected)
+                 + "  {:.1f}%".format(done / expected * 100 if expected else 0))
+
+    placements: dict = {}
+    for unit in ok:
+        placements.setdefault(unit["placement"], set()).add(unit["method"])
+    complete = sum(1 for m in placements.values()
+                   if len(m) == len(config["methods"]))
+    lines.append("  placements complete : {}/{}".format(
+        complete, len(plan(config))))
+    lines.append("  placements started  : {}".format(len(placements)))
+    if ok:
+        last = ok[-1]
+        lines.append("  last finished       : {} [{}]".format(
+            last["placement"], last["method"]))
+    bad = [u for u in units if u.get("status") in ("failed", "deferred")]
+    if bad:
+        lines.append("  FAILED or DEFERRED  : {}  (see logs/errors.jsonl)"
+                     .format(len(bad)))
+
+    lines.append("")
+    if elapsed_h:
+        lines.append("  elapsed             : {:.2f} h".format(elapsed_h))
+    if rate:
+        lines.append("  rate                : {:.1f} units/h "
+                     "({:.1f} min per unit)".format(rate * 3600,
+                                                    1 / rate / 60))
+    if eta_h is not None:
+        finish = time.strftime("%H:%M", time.localtime(
+            time.time() + eta_h * 3600))
+        lines.append("  REMAINING           : {:.2f} h  (about {}h {}m, "
+                     "finishing near {})".format(
+                         eta_h, int(eta_h), int((eta_h % 1) * 60), finish))
+    else:
+        lines.append("  REMAINING           : not enough finished units yet")
+
+    if run.calls.exists():
+        prov: dict = {}
+        total_usd = 0.0
+        fallbacks = 0
+        invocations = 0
+        attempts = 0
+        for line in run.calls.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            invocations += 1
+            total_usd += record.get("usd", 0.0)
+            fallbacks += 1 if record.get("fallback_occurred") else 0
+            for attempt in record.get("attempts", []):
+                attempts += 1
+                slot = prov.setdefault(attempt["provider"],
+                                       {"n": 0, "tok": 0, "usd": 0.0})
+                slot["n"] += 1
+                slot["tok"] += (attempt.get("prompt_tokens", 0)
+                                + attempt.get("output_tokens", 0))
+                slot["usd"] += attempt.get("usd", 0.0)
+        lines += ["", "  provider usage (from the invocation log):"]
+        for name, slot in sorted(prov.items()):
+            share = slot["n"] / attempts if attempts else 0
+            lines.append("    {:<8}{:>7} calls ({:>4.0%})  {:>9} tok  "
+                         "${:>8.4f}".format(name, slot["n"], share,
+                                            slot["tok"], slot["usd"]))
+        cap = config.get("max_total_usd")
+        lines.append("    invocations {}, attempts {}, fallbacks {}".format(
+            invocations, attempts, fallbacks))
+        lines.append("    spend ${:.4f}".format(total_usd)
+                     + (" of ${:.2f} cap".format(cap) if cap else ""))
+    lines.append("=" * 70)
+    return "\n".join(lines)
+
+
 def cmd_status(args: argparse.Namespace) -> int:
     run_id = args.run_id
     if not run_id and LATEST.exists():
@@ -805,12 +927,35 @@ def cmd_status(args: argparse.Namespace) -> int:
         print("no run id and no LATEST pointer")
         return 1
     run = RunDir(ARTIFACT_ROOT / run_id)
+    config_path = run.root / "config" / "config.json"
+    config = (json.loads(config_path.read_text(encoding="utf-8"))
+              if config_path.exists() else load_config(None))
+
+    if getattr(args, "watch", 0):
+        every = max(5, int(args.watch))
+        try:
+            while True:
+                print("\033[2J\033[H", end="")      # refresh in place
+                print(live_status(run, config), flush=True)
+                report = run.root / "reports" / "summary.json"
+                if report.exists():
+                    summary = json.loads(report.read_text(encoding="utf-8"))
+                    print(render_summary(summary))
+                    if summary.get("complete"):
+                        return 0
+                print("  refreshing every {}s -- Ctrl-C stops watching; "
+                      "the campaign keeps running".format(every), flush=True)
+                time.sleep(every)
+        except KeyboardInterrupt:
+            print("\nstopped watching; the campaign is unaffected")
+            return 0
+
+    print(live_status(run, config))
     report = run.root / "reports" / "summary.json"
     if report.exists():
         print(render_summary(json.loads(report.read_text(encoding="utf-8"))))
-    done = run.completed()
-    print(f"\ncompleted units on disk: {len(done)}")
     return 0
+
 
 
 def cmd_preflight(args: argparse.Namespace) -> int:
@@ -849,6 +994,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     status = sub.add_parser("status", help="report a run's progress")
     status.add_argument("--run-id")
+    status.add_argument("--watch", type=int, nargs="?", const=30, default=0,
+                        metavar="SECONDS",
+                        help="refresh in place every SECONDS (default 30). "
+                             "Reads only the records on disk, so it never "
+                             "interferes with the running campaign.")
     status.set_defaults(func=cmd_status)
     return parser
 
