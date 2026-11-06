@@ -45,7 +45,7 @@
       "rpd": 1500,
       "tpm": 250000,
       "attempts": 3,
-      "max_calls": 350,
+      "max_calls": 7500,
       "max_usd": 1.0,
       "source": "free tier; SOFT CAP of 350 calls set for this run. On reaching it the provider is refused and every later invocation falls back, each fallback recorded."
     },
