@@ -140,12 +140,30 @@ def render_sources(items: list[tuple[str, str, str, str]]) -> str:
     what actually goes into the prompt and therefore what a later redaction has
     to find and remove. Comparing against the raw content would fail for every
     source `defuse()` had to touch, which is the bug it exists to fix.
+
+    It also compares with trailing newlines stripped, because `parse_sources`
+    strips them as a documented presentation choice. Without that, a source
+    whose content merely ENDS in a newline raised PromptFormatError -- not an
+    ambiguity, just the parser's own cosmetic normalisation read as a
+    mis-parse. Real model output usually ends in a newline, so this fired on
+    live traffic: 18 of 19 errors in the first 77 units of the
+    multi-architecture campaign, killing whole placements, while the error
+    text blamed a header collision that `defuse()` had already handled.
+
+    This does not weaken the check. What the guard exists to catch is a
+    boundary moving -- content read as a header, sources swapped or dropped --
+    and all of that still fails here, because the ids and the content either
+    side of the newlines are still compared exactly. A trailing newline cannot
+    move a boundary: the rendered prompt still contains the content as an
+    exact substring, so a later redaction still finds and removes that source's
+    own text and nobody else's.
     """
     block = BLOCK_SEPARATOR.join(
         render_source(sid, kind, where, content) for sid, kind, where, content in items
     )
     parsed = parse_sources(block)
-    expected = [(sid, defuse(content)) for sid, _, _, content in items]
+    expected = [(sid, defuse(content).rstrip("\n"))
+                for sid, _, _, content in items]
     got = [(sid, content) for sid, _, content in parsed]
     if got != expected:
         mismatched = [

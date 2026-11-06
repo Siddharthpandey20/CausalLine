@@ -215,7 +215,11 @@ class ArchPipeline(MixedPipeline):
             self._last_pairs = pairs or self._last_pairs
 
             # 5. the hand-off ----------------------------------------------
-            rendered = self._render(pairs) if pairs else text
+            # `.strip()` because this text becomes a downstream SOURCE, and a
+            # source is redacted later by exact substring replacement. Trailing
+            # whitespace from a model carries no information and only creates
+            # work for the renderer's round-trip check, so it does not travel.
+            rendered = (self._render(pairs) if pairs else text).strip()
             message, source = self._message(aid, rendered, event.id,
                                             [event.id])
             self._handoff[aid] = source.id
