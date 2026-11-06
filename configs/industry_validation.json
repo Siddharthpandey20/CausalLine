@@ -42,12 +42,12 @@
   "providers": {
     "gemini": {
       "rpm": 10,
-      "rpd": 1500,
+      "rpd": 7500,
       "tpm": 250000,
       "attempts": 3,
       "max_calls": 7500,
       "max_usd": 1.0,
-      "source": "free tier; SOFT CAP of 350 calls set for this run. On reaching it the provider is refused and every later invocation falls back, each fallback recorded."
+      "source": "free-tier shape (rpm 10, tpm 250k) measured against this key. The campaign budget is max_calls=7500, which covers all 63 placements at the observed ~110 calls each; rpd is aligned to it rather than to a guessed 1500, because this key has already served 1806 calls in a day without a sustained 429. A real 429 is still handled: it classifies OVER_QUOTA, honours Retry-After and falls back, each fallback recorded. On reaching a cap the provider is refused and every later invocation falls back down the chain."
     },
     "nvidia": {
       "rpm": 40,

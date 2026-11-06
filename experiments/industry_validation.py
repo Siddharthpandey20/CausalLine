@@ -304,6 +304,26 @@ class Progress:
 # --------------------------------------------------------------------------
 
 
+def _within_a_day(stamp: Any) -> bool:
+    """Was this call made in the trailing 24 hours?
+
+    An unparseable or missing timestamp counts as recent, which is the
+    conservative direction: it spends the daily allowance rather than
+    quietly handing back quota the provider may not actually have.
+    """
+    if not stamp:
+        return True
+    from datetime import datetime, timedelta, timezone
+
+    try:
+        when = datetime.fromisoformat(str(stamp))
+    except ValueError:
+        return True
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    return when >= datetime.now(timezone.utc) - timedelta(days=1)
+
+
 def spend_on_disk(run: "RunDir") -> dict[str, dict]:
     """Per-provider consumption already recorded for this run.
 
@@ -337,8 +357,12 @@ def spend_on_disk(run: "RunDir") -> dict[str, dict]:
                 continue
             slot = out.setdefault(name, {"requests": 0, "usd": 0.0,
                                          "prompt_tokens": 0,
-                                         "output_tokens": 0})
+                                         "output_tokens": 0,
+                                         "requests_today": 0})
             slot["requests"] += 1
+            at = record.get("at") or record.get("started_at")
+            if _within_a_day(at):
+                slot["requests_today"] += 1
             slot["usd"] += attempt.get("usd", 0.0) or 0.0
             slot["prompt_tokens"] += attempt.get("prompt_tokens", 0) or 0
             slot["output_tokens"] += attempt.get("output_tokens", 0) or 0
@@ -396,6 +420,9 @@ def build_router(config: dict, scenario: ArchScenario, run: RunDir,
         if state is None:
             continue
         state.requests += slot["requests"]
+        # Only the calls OUTSIDE the trailing 24 hours are excused from the
+        # daily limit. See ProviderState.day_offset.
+        state.day_offset += slot["requests"] - slot["requests_today"]
         state.usd += slot["usd"]
         state.prompt_tokens += slot["prompt_tokens"]
         state.output_tokens += slot["output_tokens"]

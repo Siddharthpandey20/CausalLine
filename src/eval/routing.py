@@ -40,6 +40,7 @@ from __future__ import annotations
 import os
 import random
 import threading
+from datetime import datetime, timezone
 import time
 from dataclasses import asdict, dataclass, field
 from typing import Any, Callable
@@ -187,6 +188,13 @@ class ProviderState:
     failures: int = 0
     consecutive_failures: int = 0
     refusals: int = 0                       # calls not made, for a limit
+    # How many of the seeded `requests` are older than the trailing 24 hours.
+    # `requests` carries the whole run's consumption, because `max_calls` is a
+    # campaign budget, but `rpd` is a rolling DAILY limit -- so the daily check
+    # subtracts this and asks only about the last 24 hours. Zero for a run that
+    # started less than a day ago, which is why the two looked identical until
+    # a campaign ran overnight.
+    day_offset: int = 0
     fallbacks_in: int = 0                   # calls this provider absorbed
     fallbacks_out: int = 0                  # calls it could not serve
     open_until: float = 0.0                 # circuit breaker
@@ -219,8 +227,10 @@ class ProviderState:
                 return False, (f"{self.limits.name}: cooling down for "
                                f"{self.cooldown_until - now:.0f}s")
             lim = self.limits
-            if lim.rpd is not None and self.requests >= lim.rpd:
-                return False, f"{lim.name}: daily cap {lim.rpd} reached"
+            today = self.requests - self.day_offset
+            if lim.rpd is not None and today >= lim.rpd:
+                return False, (f"{lim.name}: daily cap {lim.rpd} reached "
+                               f"({today} in the last 24h)")
             if lim.max_calls is not None and self.requests >= lim.max_calls:
                 return False, f"{lim.name}: call budget {lim.max_calls} spent"
             if lim.max_tokens is not None and self.total_tokens >= lim.max_tokens:
@@ -354,6 +364,12 @@ class CallRecord:
     usd: float = 0.0
     latency_s: float = 0.0
     prompt_sha: str = ""
+    # When the invocation was made, ISO-8601 UTC. Without it a daily provider
+    # limit cannot be evaluated across a resume -- the ledger is the only
+    # surviving record of consumption, and "how many calls today" needs the
+    # clock. Also makes rate-over-time readable straight from the log.
+    at: str = field(default_factory=lambda: datetime.now(
+        timezone.utc).isoformat(timespec="seconds"))
 
     @property
     def attempt_count(self) -> int:
