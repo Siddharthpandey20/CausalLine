@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import sys
+from src.tracing.logger import is_task_check
 from pathlib import Path
 from typing import Any
 
@@ -141,8 +142,7 @@ def recovery_outcome(run: dict[str, Any]) -> dict[str, dict[str, Any]]:
         if not path.exists():
             continue
         trace = read_trace(path)
-        finals = [e for e in trace.events
-                  if e.agent_id == "executor" and e.kind == "agent_output"]
+        finals = [e for e in trace.events if is_task_check(e)]
         if not finals:
             continue
         body = _json.loads(trace.content.get(finals[-1].output_ref) or "{}")

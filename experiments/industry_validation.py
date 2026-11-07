@@ -59,6 +59,7 @@ from src.eval.baselines import (
 )
 from src.eval.experiment import run_baseline_recovery
 from src.eval.real_llm import ground_truth
+from src.eval.arch_scoring import score_method
 from src.eval.routing import (
     AllProvidersFailed,
     CallLedger,
@@ -576,8 +577,9 @@ def _recover_one(config: dict, run: RunDir, scenario: ArchScenario, original,
         result, report = run_baseline_recovery(
             label, discard, original, router, list(flagged), None, out,
             tools=tools, handoff_hook=scenario.handoff_hook())
-        discarded = set(discarded_events(report, discard))
-        base.update({"replay_tokens": report.replay_tokens,
+        base.update({"plan_discarded": len(set(discarded_events(report,
+                                                               discard))),
+                     "replay_tokens": report.replay_tokens,
                      "analysis_tokens": 0,
                      "task_success": bool(result.task_success),
                      "verified": None, "escalations": 0,
@@ -588,8 +590,9 @@ def _recover_one(config: dict, run: RunDir, scenario: ArchScenario, original,
                          handoff_hook=scenario.handoff_hook(),
                          checkpoints=CheckpointStore.load(
                              checkpoint_path_for(original.path)))
-        discarded = set(discarded_events(result.report, result.invalidated))
-        base.update({"replay_tokens": result.replay_tokens,
+        base.update({"plan_discarded": len(set(discarded_events(
+                         result.report, result.invalidated))),
+                     "replay_tokens": result.replay_tokens,
                      "analysis_tokens": result.analysis_tokens,
                      "task_success": bool(result.task_success),
                      "verified": bool(result.verification.ok),
@@ -601,22 +604,6 @@ def _recover_one(config: dict, run: RunDir, scenario: ArchScenario, original,
                               task=scenario.task, tools=tools,
                               handoff_hook=scenario.handoff_hook(),
                               workflow_kwargs=scenario.workflow_kwargs)
-        # OUTCOME-based discard set. `discarded_events` returns IREC's
-        # re-executed MODEL events, which is not comparable with B2's full
-        # closure and reports false unsafe preservations -- see
-        # docs/research/IREC_CAMPAIGN56.md section 2.
-        recovered = read_trace(Path(result.recovered_path))
-        payloads = [s.content for s in original.sources if s.id in set(flagged)]
-        discarded = set()
-        for event in original.events:
-            text = original.output_text(event.id) or ""
-            if recovered.has_event(event.id):
-                if text != (recovered.output_text(event.id) or ""):
-                    discarded.add(event.id)
-            else:
-                discarded.add(event.id)
-            if any(p and len(p) >= 12 and p in text for p in payloads):
-                discarded.add(event.id)
         base.update({"replay_tokens": result.replay_tokens,
                      "analysis_tokens": 0,
                      "task_success": bool(result.task_success),
@@ -629,16 +616,15 @@ def _recover_one(config: dict, run: RunDir, scenario: ArchScenario, original,
     else:
         raise ValueError(f"unknown method {method!r}")
 
+    # ONE rule for all five methods, harness apparatus excluded from both
+    # sides. See src/eval/arch_scoring.py for why the previous two rules made
+    # the safety column non-comparable.
+    recovered_trace = read_trace(Path(
+        getattr(result, "recovered_path", None) or out))
+    payloads = [s.content for s in original.sources if s.id in set(flagged)]
+    base.update(score_method(original, recovered_trace, truth_events,
+                             closure, payloads))
     base.update({
-        "discarded": len(discarded),
-        "work_preserved_num": len(original.events) - len(discarded),
-        "work_preserved_den": len(original.events),
-        "unsafe_num": len(truth_events - discarded),
-        "unsafe_den": len(truth_events),
-        "recall_num": len(truth_events & discarded),
-        "recall_den": len(truth_events),
-        "escapes_num": len(truth_events - closure),
-        "escapes_den": len(truth_events),
         "routing_actual": dict(router.per_provider_calls),
         "degraded": list(router.degraded),
         "providers": router.budget_state(),

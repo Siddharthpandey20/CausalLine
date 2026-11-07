@@ -54,6 +54,12 @@ EventKind = Literal[
     "agent_output",
     "plan",
     "decision",
+    # The harness's own task-check record: expected vs produced, written by the
+    # pipeline, never by a model. It is apparatus, not agent work, and a
+    # separate kind is what lets scoring exclude it. Logged as `agent_output`
+    # it sat inside the contamination ground truth and produced 19 false
+    # unsafe preservations -- docs/research/irec_root_cause_summary.md.
+    "task_check",
 ]
 EVENT_KINDS: frozenset[str] = frozenset(
     {
@@ -65,6 +71,7 @@ EVENT_KINDS: frozenset[str] = frozenset(
         "agent_output",
         "plan",
         "decision",
+        "task_check",
     }
 )
 

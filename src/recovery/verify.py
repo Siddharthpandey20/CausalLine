@@ -23,6 +23,7 @@ from typing import Any, Iterable, Literal
 from src.provenance.contamination import contaminate
 from src.tracing.checkpoints import Checkpoint, memory_rollback_plan
 from src.tracing.logger import Trace
+from src.tracing.logger import is_task_check
 
 Escalation = Literal["selective", "agent_restart", "restart_all", "exhausted"]
 
@@ -311,7 +312,7 @@ def original_task_success(trace: Trace) -> bool:
     import json as _json
 
     for event in reversed(trace.events):
-        if event.agent_id != "executor" or event.kind != "agent_output":
+        if not is_task_check(event):
             continue
         raw = trace.output_text(event.id)
         if not raw:

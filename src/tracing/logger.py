@@ -578,6 +578,29 @@ class Trace:
                 )
 
 
+# The kind for a harness-authored task-check record. It is not agent work: the
+# pipeline logs its own expected-vs-produced comparison so the verdict is
+# auditable, it makes no model call, and its content is derived entirely from
+# the terminal agent's output.
+#
+# Scoring it as agent work produced 19 false "unsafe preservations" in run
+# 20261106T075333Z-71ec5545 -- see docs/research/irec_root_cause_summary.md.
+TASK_CHECK = "task_check"
+
+
+def is_task_check(event: Any) -> bool:
+    """Is this a harness-authored task-check record rather than agent work?
+
+    Traces written before `TASK_CHECK` existed carry the record as
+    `executor`/`agent_output`, so both forms are recognised -- historical
+    traces have to stay readable and re-scorable.
+    """
+    if getattr(event, "kind", "") == TASK_CHECK:
+        return True
+    return (getattr(event, "agent_id", "") == "executor"
+            and getattr(event, "kind", "") == "agent_output")
+
+
 def read_trace(path: str | Path, content: bool = True) -> Trace:
     """Read a JSONL trace file written by TraceLogger.
 

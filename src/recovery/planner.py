@@ -34,6 +34,7 @@ from src.recovery.policy import (
 from src.tracing.checkpoints import Checkpoint
 from src.tracing.graphs import EventGraph
 from src.tracing.logger import Trace
+from src.tracing.logger import is_task_check
 
 
 # --- event-to-event influence ----------------------------------------------
@@ -329,11 +330,7 @@ def malicious_to_output_paths(
 ) -> list[InfluencePath]:
     """All source -> final-output paths that stay inside Taint."""
     if finals is None:
-        finals = [
-            e.id
-            for e in trace.events
-            if e.agent_id == "executor" and e.kind == "agent_output"
-        ]
+        finals = [e.id for e in trace.events if is_task_check(e)]
         # Do not fall back to "every leaf". On a hand-constructed graph, or
         # a partial trace, that would treat a tainted intermediate as a
         # FinalOutput and force a cut we do not need. No executor output

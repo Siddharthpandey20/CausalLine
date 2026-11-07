@@ -43,6 +43,7 @@ from typing import Any
 from src.provenance.attribution import record_ingestion, record_structural
 from src.tracing.archspec import ArchitectureSpec
 from src.tracing.architectures import architecture
+from src.tracing.logger import TASK_CHECK
 from src.tracing.mixed import LIST_SYSTEM, MixedPipeline, PipelineResult
 
 __all__ = ["ArchPipeline"]
@@ -275,8 +276,13 @@ class ArchPipeline(MixedPipeline):
         # missing code, a duplicate and an extra code; only the interleaving
         # of concurrent branches is forgiven.
         success = sorted(produced) == sorted(expected)
+        # `TASK_CHECK`, not `agent_output`: this is the harness's own verdict,
+        # not work an agent did. Scored as agent work it sits inside the
+        # contamination ground truth as the terminal's only child and is
+        # byte-identical whenever redaction leaves the produced codes alone,
+        # which is exactly how it became 19 false unsafe preservations.
         final = self.log.log_event(
-            "executor", "agent_output",
+            "executor", TASK_CHECK,
             parents=[self._handoff_event[terminal]],
             exposures=self.context.get("executor", []),
             output_ref=self.log.put_content(
