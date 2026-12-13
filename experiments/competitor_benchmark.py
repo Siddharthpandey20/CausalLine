@@ -252,14 +252,14 @@ class Watchdog(threading.Thread):
     def __init__(self, config: dict, ports: list[int], run: BenchDir,
                  stop: threading.Event) -> None:
         super().__init__(daemon=True)
-        self.config, self.ports, self.run, self.stop = config, ports, run, stop
+        self.config, self.ports, self.bench, self.stop = config, ports, run, stop
 
     def run(self) -> None:  # noqa: D401
         while not self.stop.wait(30):
             for port in self.ports:
                 if not ollama_alive(port, timeout=10):
-                    ok = start_ollama(self.config, port, self.run.root / "logs")
-                    self.run.append(self.run.errors, {
+                    ok = start_ollama(self.config, port, self.bench.root / "logs")
+                    self.bench.append(self.bench.errors, {
                         "stage": "watchdog", "port": port,
                         "restarted": ok, "at": now()})
 

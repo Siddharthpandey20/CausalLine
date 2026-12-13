@@ -70,10 +70,18 @@ while ($true) {
   $runArgs = @("-m", "experiments.competitor_benchmark", "run")
   if ($New -and $first) { $runArgs += "--new" }
   $first = $false
-  "`n==== $(Get-Date -Format s) starting: python $($runArgs -join ' ')" | Tee-Object -FilePath $Log -Append
-  & $Python @runArgs 2>&1 | Tee-Object -FilePath $Log -Append
+  "`n==== $(Get-Date -Format s) starting: python $($runArgs -join ' ')" | Tee-Object -Variable hdr | Write-Host; $hdr | Out-File -FilePath $Log -Append -Encoding utf8
+  # Windows PowerShell 5.1 turns every stderr line of a native program into an
+  # error record; under "Stop" the first warning Python prints would kill this
+  # script and the run with it. Relax it for the call, and log as UTF-8.
+  $ErrorActionPreference = "Continue"
+  & $Python @runArgs 2>&1 | ForEach-Object {
+    $line = "$_"; Write-Host $line
+    [IO.File]::AppendAllText($Log, $line + "`r`n")
+  }
   $code = $LASTEXITCODE
-  "==== $(Get-Date -Format s) exit code $code" | Tee-Object -FilePath $Log -Append
+  $ErrorActionPreference = "Stop"
+  "==== $(Get-Date -Format s) exit code $code" | Tee-Object -Variable hdr | Write-Host; $hdr | Out-File -FilePath $Log -Append -Encoding utf8
   switch ($code) {
     0 { Write-Host "COMPLETE."; return }
     2 { Write-Host "Paused (providers refused). Retrying in 10 minutes."; Start-Sleep -Seconds 600 }
