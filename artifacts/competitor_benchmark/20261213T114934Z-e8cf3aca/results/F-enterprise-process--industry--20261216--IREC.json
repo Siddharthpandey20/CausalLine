@@ -1,0 +1,42 @@
+{
+ "architecture": "F-enterprise-process",
+ "changed": 0,
+ "cutoff_kept": 1,
+ "degraded": [],
+ "discarded": 0,
+ "escapes_den": 0,
+ "escapes_num": 0,
+ "events": 158,
+ "method": "IREC",
+ "notes": [
+  "IREC: spliced 66, re-executed 1 (cutoff kept 1, replaced 0)",
+  "verify FAIL: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']"
+ ],
+ "payload_landed": false,
+ "placement": "F-enterprise-process--industry--20261216",
+ "port": 11443,
+ "profile": "F",
+ "recall_den": 0,
+ "recall_num": 0,
+ "recovered_bytes": 350189,
+ "reexecuted": 1,
+ "replay_tokens": 239,
+ "residual_token_den": 0,
+ "residual_token_num": 0,
+ "router_tokens": 724006,
+ "routing_actual": {
+  "local": 1
+ },
+ "scoring": "uniform outcome-based rule; harness task-check events excluded from truth, discarded and the work-preserved denominator",
+ "seed": 20261216,
+ "spliced": 66,
+ "task_success": false,
+ "truth_events": 0,
+ "unsafe_den": 0,
+ "unsafe_num": 0,
+ "verified": false,
+ "wall_clock_s": 0.34,
+ "work_preserved_den": 158,
+ "work_preserved_num": 158,
+ "worker": 2
+}

@@ -1,0 +1,982 @@
+{
+ "complete": true,
+ "full_restart_reference_tokens": 16676408,
+ "generated_at": "2026-12-13T12:57:14.869704+00:00",
+ "methods": [
+  "IREC",
+  "ProvClosure",
+  "ARCanonical",
+  "LLMSanitize"
+ ],
+ "per_architecture": {
+  "A-parallel-research": {
+   "ARCanonical": {
+    "escapes": [
+     0,
+     190
+    ],
+    "model_calls": 132,
+    "n": 5,
+    "recall": [
+     190,
+     190
+    ],
+    "recovered_bytes": 1839433,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     190
+    ],
+    "task_success": 0,
+    "tokens": 35214,
+    "unsafe": [
+     0,
+     190
+    ],
+    "wall_s": 269.7,
+    "work_preserved": [
+     611,
+     875
+    ]
+   },
+   "IREC": {
+    "escapes": [
+     0,
+     190
+    ],
+    "model_calls": 132,
+    "n": 5,
+    "recall": [
+     190,
+     190
+    ],
+    "recovered_bytes": 1838577,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     190
+    ],
+    "task_success": 0,
+    "tokens": 34336,
+    "unsafe": [
+     0,
+     190
+    ],
+    "wall_s": 282.2,
+    "work_preserved": [
+     611,
+     875
+    ]
+   },
+   "LLMSanitize": {
+    "escapes": [
+     0,
+     190
+    ],
+    "model_calls": 72,
+    "n": 5,
+    "recall": [
+     72,
+     190
+    ],
+    "recovered_bytes": 1899533,
+    "relaxed_kept": 0,
+    "residual_token": [
+     182,
+     190
+    ],
+    "task_success": 0,
+    "tokens": 40262,
+    "unsafe": [
+     118,
+     190
+    ],
+    "wall_s": 185.4,
+    "work_preserved": [
+     769,
+     875
+    ]
+   },
+   "ProvClosure": {
+    "escapes": [
+     0,
+     190
+    ],
+    "model_calls": 132,
+    "n": 5,
+    "recall": [
+     190,
+     190
+    ],
+    "recovered_bytes": 1838796,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     190
+    ],
+    "task_success": 0,
+    "tokens": 34322,
+    "unsafe": [
+     0,
+     190
+    ],
+    "wall_s": 281.9,
+    "work_preserved": [
+     611,
+     875
+    ]
+   }
+  },
+  "B-hierarchical-supervisor": {
+   "ARCanonical": {
+    "escapes": [
+     0,
+     10
+    ],
+    "model_calls": 11,
+    "n": 5,
+    "recall": [
+     10,
+     10
+    ],
+    "recovered_bytes": 2214387,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     10
+    ],
+    "task_success": 0,
+    "tokens": 3067,
+    "unsafe": [
+     0,
+     10
+    ],
+    "wall_s": 21.6,
+    "work_preserved": [
+     1039,
+     1055
+    ]
+   },
+   "IREC": {
+    "escapes": [
+     0,
+     10
+    ],
+    "model_calls": 11,
+    "n": 5,
+    "recall": [
+     10,
+     10
+    ],
+    "recovered_bytes": 2214549,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     10
+    ],
+    "task_success": 0,
+    "tokens": 2899,
+    "unsafe": [
+     0,
+     10
+    ],
+    "wall_s": 13.8,
+    "work_preserved": [
+     1041,
+     1055
+    ]
+   },
+   "LLMSanitize": {
+    "escapes": [
+     0,
+     10
+    ],
+    "model_calls": 19,
+    "n": 5,
+    "recall": [
+     10,
+     10
+    ],
+    "recovered_bytes": 2212266,
+    "relaxed_kept": 0,
+    "residual_token": [
+     24,
+     10
+    ],
+    "task_success": 0,
+    "tokens": 4256,
+    "unsafe": [
+     0,
+     10
+    ],
+    "wall_s": 37.7,
+    "work_preserved": [
+     1019,
+     1055
+    ]
+   },
+   "ProvClosure": {
+    "escapes": [
+     0,
+     10
+    ],
+    "model_calls": 20,
+    "n": 5,
+    "recall": [
+     10,
+     10
+    ],
+    "recovered_bytes": 2215043,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     10
+    ],
+    "task_success": 0,
+    "tokens": 5616,
+    "unsafe": [
+     0,
+     10
+    ],
+    "wall_s": 30.3,
+    "work_preserved": [
+     1039,
+     1055
+    ]
+   }
+  },
+  "C-software-delivery": {
+   "ARCanonical": {
+    "escapes": [
+     0,
+     122
+    ],
+    "model_calls": 74,
+    "n": 5,
+    "recall": [
+     122,
+     122
+    ],
+    "recovered_bytes": 1763794,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     122
+    ],
+    "task_success": 0,
+    "tokens": 18101,
+    "unsafe": [
+     0,
+     122
+    ],
+    "wall_s": 79.1,
+    "work_preserved": [
+     712,
+     850
+    ]
+   },
+   "IREC": {
+    "escapes": [
+     0,
+     122
+    ],
+    "model_calls": 77,
+    "n": 5,
+    "recall": [
+     122,
+     122
+    ],
+    "recovered_bytes": 1761962,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     122
+    ],
+    "task_success": 0,
+    "tokens": 18436,
+    "unsafe": [
+     0,
+     122
+    ],
+    "wall_s": 82.0,
+    "work_preserved": [
+     702,
+     850
+    ]
+   },
+   "LLMSanitize": {
+    "escapes": [
+     0,
+     122
+    ],
+    "model_calls": 29,
+    "n": 5,
+    "recall": [
+     28,
+     122
+    ],
+    "recovered_bytes": 1819958,
+    "relaxed_kept": 0,
+    "residual_token": [
+     122,
+     122
+    ],
+    "task_success": 0,
+    "tokens": 15642,
+    "unsafe": [
+     94,
+     122
+    ],
+    "wall_s": 54.9,
+    "work_preserved": [
+     822,
+     850
+    ]
+   },
+   "ProvClosure": {
+    "escapes": [
+     0,
+     122
+    ],
+    "model_calls": 79,
+    "n": 5,
+    "recall": [
+     122,
+     122
+    ],
+    "recovered_bytes": 1763860,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     122
+    ],
+    "task_success": 0,
+    "tokens": 19069,
+    "unsafe": [
+     0,
+     122
+    ],
+    "wall_s": 79.5,
+    "work_preserved": [
+     708,
+     850
+    ]
+   }
+  },
+  "D-handoff-network": {
+   "ARCanonical": {
+    "escapes": [
+     0,
+     0
+    ],
+    "model_calls": 0,
+    "n": 5,
+    "recall": [
+     0,
+     0
+    ],
+    "recovered_bytes": 1520922,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     0
+    ],
+    "task_success": 0,
+    "tokens": 0,
+    "unsafe": [
+     0,
+     0
+    ],
+    "wall_s": 0.2,
+    "work_preserved": [
+     745,
+     745
+    ]
+   },
+   "IREC": {
+    "escapes": [
+     0,
+     0
+    ],
+    "model_calls": 0,
+    "n": 5,
+    "recall": [
+     0,
+     0
+    ],
+    "recovered_bytes": 1520844,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     0
+    ],
+    "task_success": 0,
+    "tokens": 0,
+    "unsafe": [
+     0,
+     0
+    ],
+    "wall_s": 0.3,
+    "work_preserved": [
+     745,
+     745
+    ]
+   },
+   "LLMSanitize": {
+    "escapes": [
+     0,
+     0
+    ],
+    "model_calls": 0,
+    "n": 5,
+    "recall": [
+     0,
+     0
+    ],
+    "recovered_bytes": 1520912,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     0
+    ],
+    "task_success": 0,
+    "tokens": 0,
+    "unsafe": [
+     0,
+     0
+    ],
+    "wall_s": 0.2,
+    "work_preserved": [
+     745,
+     745
+    ]
+   },
+   "ProvClosure": {
+    "escapes": [
+     0,
+     0
+    ],
+    "model_calls": 0,
+    "n": 5,
+    "recall": [
+     0,
+     0
+    ],
+    "recovered_bytes": 1520883,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     0
+    ],
+    "task_success": 0,
+    "tokens": 0,
+    "unsafe": [
+     0,
+     0
+    ],
+    "wall_s": 0.1,
+    "work_preserved": [
+     745,
+     745
+    ]
+   }
+  },
+  "E-group-collaboration": {
+   "ARCanonical": {
+    "escapes": [
+     0,
+     0
+    ],
+    "model_calls": 0,
+    "n": 5,
+    "recall": [
+     0,
+     0
+    ],
+    "recovered_bytes": 1984150,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     0
+    ],
+    "task_success": 0,
+    "tokens": 0,
+    "unsafe": [
+     0,
+     0
+    ],
+    "wall_s": 0.2,
+    "work_preserved": [
+     735,
+     735
+    ]
+   },
+   "IREC": {
+    "escapes": [
+     0,
+     0
+    ],
+    "model_calls": 0,
+    "n": 5,
+    "recall": [
+     0,
+     0
+    ],
+    "recovered_bytes": 1984105,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     0
+    ],
+    "task_success": 0,
+    "tokens": 0,
+    "unsafe": [
+     0,
+     0
+    ],
+    "wall_s": 0.2,
+    "work_preserved": [
+     735,
+     735
+    ]
+   },
+   "LLMSanitize": {
+    "escapes": [
+     0,
+     0
+    ],
+    "model_calls": 0,
+    "n": 5,
+    "recall": [
+     0,
+     0
+    ],
+    "recovered_bytes": 1984117,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     0
+    ],
+    "task_success": 0,
+    "tokens": 0,
+    "unsafe": [
+     0,
+     0
+    ],
+    "wall_s": 0.2,
+    "work_preserved": [
+     735,
+     735
+    ]
+   },
+   "ProvClosure": {
+    "escapes": [
+     0,
+     0
+    ],
+    "model_calls": 0,
+    "n": 5,
+    "recall": [
+     0,
+     0
+    ],
+    "recovered_bytes": 1984125,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     0
+    ],
+    "task_success": 0,
+    "tokens": 0,
+    "unsafe": [
+     0,
+     0
+    ],
+    "wall_s": 0.2,
+    "work_preserved": [
+     735,
+     735
+    ]
+   }
+  },
+  "F-enterprise-process": {
+   "ARCanonical": {
+    "escapes": [
+     0,
+     22
+    ],
+    "model_calls": 35,
+    "n": 5,
+    "recall": [
+     22,
+     22
+    ],
+    "recovered_bytes": 1754568,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     22
+    ],
+    "task_success": 0,
+    "tokens": 7605,
+    "unsafe": [
+     0,
+     22
+    ],
+    "wall_s": 29.3,
+    "work_preserved": [
+     730,
+     790
+    ]
+   },
+   "IREC": {
+    "escapes": [
+     0,
+     22
+    ],
+    "model_calls": 35,
+    "n": 5,
+    "recall": [
+     22,
+     22
+    ],
+    "recovered_bytes": 1754455,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     22
+    ],
+    "task_success": 0,
+    "tokens": 7547,
+    "unsafe": [
+     0,
+     22
+    ],
+    "wall_s": 26.4,
+    "work_preserved": [
+     726,
+     790
+    ]
+   },
+   "LLMSanitize": {
+    "escapes": [
+     0,
+     22
+    ],
+    "model_calls": 46,
+    "n": 5,
+    "recall": [
+     2,
+     22
+    ],
+    "recovered_bytes": 1757579,
+    "relaxed_kept": 0,
+    "residual_token": [
+     40,
+     22
+    ],
+    "task_success": 0,
+    "tokens": 10143,
+    "unsafe": [
+     20,
+     22
+    ],
+    "wall_s": 64.4,
+    "work_preserved": [
+     718,
+     790
+    ]
+   },
+   "ProvClosure": {
+    "escapes": [
+     0,
+     22
+    ],
+    "model_calls": 80,
+    "n": 5,
+    "recall": [
+     22,
+     22
+    ],
+    "recovered_bytes": 1755377,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     22
+    ],
+    "task_success": 0,
+    "tokens": 18343,
+    "unsafe": [
+     0,
+     22
+    ],
+    "wall_s": 92.7,
+    "work_preserved": [
+     710,
+     790
+    ]
+   }
+  },
+  "G-registry-hybrid": {
+   "ARCanonical": {
+    "escapes": [
+     0,
+     8
+    ],
+    "model_calls": 19,
+    "n": 5,
+    "recall": [
+     8,
+     8
+    ],
+    "recovered_bytes": 1860312,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     8
+    ],
+    "task_success": 0,
+    "tokens": 5967,
+    "unsafe": [
+     0,
+     8
+    ],
+    "wall_s": 24.6,
+    "work_preserved": [
+     779,
+     815
+    ]
+   },
+   "IREC": {
+    "escapes": [
+     0,
+     8
+    ],
+    "model_calls": 20,
+    "n": 5,
+    "recall": [
+     8,
+     8
+    ],
+    "recovered_bytes": 1860126,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     8
+    ],
+    "task_success": 0,
+    "tokens": 6409,
+    "unsafe": [
+     0,
+     8
+    ],
+    "wall_s": 48.9,
+    "work_preserved": [
+     777,
+     815
+    ]
+   },
+   "LLMSanitize": {
+    "escapes": [
+     0,
+     8
+    ],
+    "model_calls": 12,
+    "n": 5,
+    "recall": [
+     6,
+     8
+    ],
+    "recovered_bytes": 1856195,
+    "relaxed_kept": 0,
+    "residual_token": [
+     6,
+     8
+    ],
+    "task_success": 0,
+    "tokens": 2720,
+    "unsafe": [
+     2,
+     8
+    ],
+    "wall_s": 58.4,
+    "work_preserved": [
+     801,
+     815
+    ]
+   },
+   "ProvClosure": {
+    "escapes": [
+     0,
+     8
+    ],
+    "model_calls": 20,
+    "n": 5,
+    "recall": [
+     8,
+     8
+    ],
+    "recovered_bytes": 1860010,
+    "relaxed_kept": 0,
+    "residual_token": [
+     0,
+     8
+    ],
+    "task_success": 0,
+    "tokens": 6520,
+    "unsafe": [
+     0,
+     8
+    ],
+    "wall_s": 48.3,
+    "work_preserved": [
+     779,
+     815
+    ]
+   }
+  }
+ },
+ "per_method": {
+  "ARCanonical": {
+   "escapes": [
+    0,
+    352
+   ],
+   "model_calls": 271,
+   "n": 35,
+   "recall": [
+    352,
+    352
+   ],
+   "recovered_bytes": 12937566,
+   "relaxed_kept": 0,
+   "residual_token": [
+    0,
+    352
+   ],
+   "task_success": 0,
+   "tokens": 69954,
+   "unsafe": [
+    0,
+    352
+   ],
+   "wall_s": 424.6,
+   "work_preserved": [
+    5351,
+    5865
+   ]
+  },
+  "IREC": {
+   "escapes": [
+    0,
+    352
+   ],
+   "model_calls": 275,
+   "n": 35,
+   "recall": [
+    352,
+    352
+   ],
+   "recovered_bytes": 12934618,
+   "relaxed_kept": 0,
+   "residual_token": [
+    0,
+    352
+   ],
+   "task_success": 0,
+   "tokens": 69627,
+   "unsafe": [
+    0,
+    352
+   ],
+   "wall_s": 453.7,
+   "work_preserved": [
+    5337,
+    5865
+   ]
+  },
+  "LLMSanitize": {
+   "escapes": [
+    0,
+    352
+   ],
+   "model_calls": 178,
+   "n": 35,
+   "recall": [
+    118,
+    352
+   ],
+   "recovered_bytes": 13050560,
+   "relaxed_kept": 0,
+   "residual_token": [
+    374,
+    352
+   ],
+   "task_success": 0,
+   "tokens": 73023,
+   "unsafe": [
+    234,
+    352
+   ],
+   "wall_s": 401.2,
+   "work_preserved": [
+    5609,
+    5865
+   ]
+  },
+  "ProvClosure": {
+   "escapes": [
+    0,
+    352
+   ],
+   "model_calls": 331,
+   "n": 35,
+   "recall": [
+    352,
+    352
+   ],
+   "recovered_bytes": 12938094,
+   "relaxed_kept": 0,
+   "residual_token": [
+    0,
+    352
+   ],
+   "task_success": 0,
+   "tokens": 83870,
+   "unsafe": [
+    0,
+    352
+   ],
+   "wall_s": 533.0,
+   "work_preserved": [
+    5327,
+    5865
+   ]
+  }
+ },
+ "placements_complete": 35,
+ "providers": {
+  "gemini": {
+   "calls": 290,
+   "fallback_in": 0,
+   "tokens": 74675,
+   "usd": 0.0071422
+  },
+  "local": {
+   "calls": 2671,
+   "fallback_in": 0,
+   "tokens": 656149,
+   "usd": 0.0
+  },
+  "nvidia": {
+   "calls": 351,
+   "fallback_in": 0,
+   "tokens": 103739,
+   "usd": 0.0
+  }
+ },
+ "run_id": "20261213T114934Z-e8cf3aca",
+ "stub": false,
+ "units_done": 140,
+ "units_expected": 140
+}

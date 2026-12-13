@@ -1,0 +1,48 @@
+{
+ "first_started_at": "2026-12-13T11:49:34.580807+00:00",
+ "provider_shares_applied": [
+  17,
+  2,
+  2
+ ],
+ "python": "3.14.8",
+ "run_id": "20261213T114934Z-e8cf3aca",
+ "starts": [
+  {
+   "at": "2026-12-13T11:49:34.580822+00:00",
+   "git_commit": "e8cf3aca8619b37aaf32dcaa5d6c3f44fcdac606",
+   "git_dirty": false
+  },
+  {
+   "at": "2026-12-13T11:51:06.084101+00:00",
+   "git_commit": "e8cf3aca8619b37aaf32dcaa5d6c3f44fcdac606",
+   "git_dirty": false
+  },
+  {
+   "at": "2026-12-13T11:53:07.355973+00:00",
+   "git_commit": "e8cf3aca8619b37aaf32dcaa5d6c3f44fcdac606",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T11:53:53.197049+00:00",
+   "git_commit": "e8cf3aca8619b37aaf32dcaa5d6c3f44fcdac606",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T12:22:06.949912+00:00",
+   "git_commit": "b9ff125e678db47fd4c48fafc8b7b25c0ac3a1a6",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T12:22:15.014588+00:00",
+   "git_commit": "b9ff125e678db47fd4c48fafc8b7b25c0ac3a1a6",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T12:38:08.137247+00:00",
+   "git_commit": "584f9b4af8e79150defbff7e5530fcaf6b62975f",
+   "git_dirty": false
+  }
+ ],
+ "stub": false
+}
