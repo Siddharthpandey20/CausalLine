@@ -190,6 +190,53 @@ def latest_run(stub: bool) -> tuple[str | None, bool]:
 
 
 # --------------------------------------------------------------------------
+# runner liveness: one runner per run, and a heartbeat `status` can check
+# --------------------------------------------------------------------------
+
+HEARTBEAT_STALE_S = 60
+
+
+def pid_alive(pid: int) -> bool:
+    """True if a process with this id exists. On Windows os.kill(pid, 0) would
+    TERMINATE it, so ask the kernel instead."""
+    if pid <= 0:
+        return False
+    if os.name == "nt":
+        import ctypes
+
+        handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, pid)
+        if not handle:
+            return False
+        code = ctypes.c_ulong()
+        ctypes.windll.kernel32.GetExitCodeProcess(handle, ctypes.byref(code))
+        ctypes.windll.kernel32.CloseHandle(handle)
+        return code.value == 259                      # STILL_ACTIVE
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return False
+    return True
+
+
+def runner_file(run: "BenchDir") -> Path:
+    return run.root / "checkpoints" / "runner.json"
+
+
+def runner_state(run: "BenchDir") -> tuple[str, dict]:
+    """("alive" | "dead" | "none", record)."""
+    path = runner_file(run)
+    if not path.exists():
+        return "none", {}
+    try:
+        info = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return "dead", {}
+    fresh = time.time() - info.get("beat", 0) < HEARTBEAT_STALE_S
+    return ("alive" if fresh and pid_alive(int(info.get("pid", 0)))
+            else "dead"), info
+
+
+# --------------------------------------------------------------------------
 # Ollama instances, one per worker
 # --------------------------------------------------------------------------
 
@@ -647,6 +694,18 @@ def cmd_run(args: argparse.Namespace) -> int:
     latest_file(bool(config.get("stub"))).write_text(run_id + "\n",
                                                      encoding="utf-8")
 
+    state, info = runner_state(run)
+    if state == "alive" and info.get("pid") != os.getpid():
+        print(f"run {run_id} is already being run by process {info['pid']}; "
+              f"not starting a second runner.")
+        return 4
+
+    def beat(stage: str = "running") -> None:
+        run.write_atomic(runner_file(run), {"pid": os.getpid(), "beat": time.time(),
+                                            "stage": stage, "started": started_at})
+
+    started_at = time.time()
+    beat("starting")
     placements = plan(config)
     done = run.completed()
     total = len(placements) * len(config["methods"])
@@ -666,6 +725,7 @@ def cmd_run(args: argparse.Namespace) -> int:
                       f"{run.root / 'logs'}")
                 return 2
             print(f"ollama {port}: up, model warm in {warm(port, model):.1f}s")
+            beat("starting")
         Watchdog(config, ports, run, stop).start()
 
     ctx = Context(config=config, run=run, states=shared_states(config, run))
@@ -684,7 +744,11 @@ def cmd_run(args: argparse.Namespace) -> int:
     for t in threads:
         t.start()
     try:
+        last = 0.0
         while any(t.is_alive() for t in threads):
+            if time.time() - last > 10:
+                beat()
+                last = time.time()
             time.sleep(2)
     except KeyboardInterrupt:
         ctx.paused = "interrupted by the operator"
@@ -694,6 +758,10 @@ def cmd_run(args: argparse.Namespace) -> int:
             t.join()
     stop.set()
     ctx.flush_calls()
+    try:
+        runner_file(run).unlink()
+    except OSError:
+        pass
 
     summary = build_summary(run, config)
     run.write_atomic(run.root / "reports" / "summary.json", summary)
@@ -880,8 +948,20 @@ def status_text(run: BenchDir, config: dict) -> str:
         lines.append(f"  elapsed    : {(time.time() - stamps[0]) / 3600:.2f} h "
                      f"since the first finished unit")
 
+    state, info = runner_state(run)
+    if len(done) >= total:
+        lines.append("  runner     : finished")
+    elif state == "alive":
+        lines.append(f"  runner     : RUNNING (pid {info['pid']}, heartbeat "
+                     f"{time.time() - info['beat']:.0f}s ago)")
+    else:
+        ago = (f"{(time.time() - info['beat']) / 60:.1f} min ago"
+               if info.get("beat") else "never")
+        lines.append(f"  runner     : *** NOT RUNNING *** (last heartbeat {ago}). "
+                     "The supervising task restarts it within 5 min; or run "
+                     r".\scripts\start_competitor_benchmark.ps1")
     lines.append("  in flight  :")
-    flights = sorted(run.inflight_dir.glob("*.json"))
+    flights = sorted(run.inflight_dir.glob("*.json")) if state == "alive" else []
     if not flights:
         lines.append("    (none -- the run is stopped or between placements)")
     for f in flights:
@@ -889,7 +969,9 @@ def status_text(run: BenchDir, config: dict) -> str:
             info = json.loads(f.read_text(encoding="utf-8"))
             lines.append(f"    worker {info['worker']} (port {info['port']}): "
                          f"{info['placement']} [{info['stage']}] "
-                         f"{(time.time() - info['since']) / 60:.1f} min")
+                         f"{(time.time() - info['since']) / 60:.1f} min"
+                         + ("   <-- slow" if time.time() - info["since"] > 1200
+                            else ""))
         except (json.JSONDecodeError, KeyError, OSError):
             continue
 

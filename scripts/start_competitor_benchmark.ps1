@@ -47,14 +47,19 @@ if ($InstallAutoResume) {
   # reboot the run continues as soon as someone logs in. Removed again with
   # -UninstallAutoResume, and harmless once the run is complete (it exits 0).
   $action = New-ScheduledTaskAction -Execute "powershell.exe" `
-    -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Minimized -File `"$PSCommandPath`"" `
+    -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`"" `
     -WorkingDirectory $Repo
-  $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+  # At logon (power cut, reboot) AND every 5 minutes (anything that kills the
+  # run). A second copy is never started: the task ignores a new instance while
+  # one runs, and the runner itself refuses a run another live runner holds.
+  $every = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) `
+    -RepetitionInterval (New-TimeSpan -Minutes 5)
+  $trigger = @((New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME), $every)
   $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
-    -ExecutionTimeLimit (New-TimeSpan -Hours 24)
+    -ExecutionTimeLimit (New-TimeSpan -Hours 24) -MultipleInstances IgnoreNew
   Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger `
     -Settings $settings -Description "Resumes the CausalLine competitor benchmark at logon" -Force | Out-Null
-  Write-Host "Auto-resume installed: '$TaskName' runs at logon of $env:USERNAME."
+  Write-Host "Auto-resume installed: '$TaskName' runs at logon of $env:USERNAME and every 5 minutes; it exits at once when the run is complete or already running."
   return
 }
 
@@ -84,6 +89,7 @@ while ($true) {
   "==== $(Get-Date -Format s) exit code $code" | Tee-Object -Variable hdr | Write-Host; $hdr | Out-File -FilePath $Log -Append -Encoding utf8
   switch ($code) {
     0 { Write-Host "COMPLETE."; return }
+    4 { Write-Host "Another runner already has this run; nothing to do."; return }
     2 { Write-Host "Paused (providers refused). Retrying in 10 minutes."; Start-Sleep -Seconds 600 }
     3 {
         $retriesOnFailedUnits++
