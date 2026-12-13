@@ -4068,3 +4068,37 @@ measurement. Until then no claim about how often the gain appears is supported.
 
 **The pre-fix figure of 31.7% preserved on the large regime must not be quoted
 anywhere.** It was 5 unsafe preservations wearing a performance gain.
+
+
+## D-095 — A competitor benchmark against published rules, not another sweep of our own baselines
+
+**Decision.** Compare IREC with re-implementations of the published recovery
+rules — event-level provenance closure (Uyar's SRR, PropGuard, Taser),
+agent-rewind's canonical cutoff tier, and an INFA-Guard / RecoverAgent-style LLM
+rewrite — on the seven industry architectures, one realistic attack profile
+each, five seeds (35 placements, 140 units). B0/B1/B2/CausalLine are not re-run.
+
+**Why.** A reviewer asks how IREC compares with existing recovery methods, not
+with our own strawmen. agent-rewind's exact tier is not run because at our
+granularity (the prompt is the read set) its keep decision is IREC's; its
+canonical tier is the variant that can differ. ProvClosure is kept distinct
+from B2 because B2 is agent-level and the published rules are event-level.
+
+**Consequence.** A new metric, residual canary after/before, is reported for
+every method: the uniform `unsafe` rule counts any changed output as discarded,
+so it would score every LLM rewrite as safe even when the rewrite kept the
+attack. The existing fields are unchanged, so old results stay comparable.
+Details: `docs/industry_validation/COMPETITOR_BENCHMARK.md`.
+
+## D-096 — Parallelism through one Ollama instance per worker, never batching
+
+**Decision.** Run three placements at once, each pinned to its own Ollama
+instance with `OLLAMA_NUM_PARALLEL=1`; share one rate limiter per hosted
+provider across workers; thin Gemini to ~9% of agents.
+
+**Why.** IREC's cutoff needs an identical prompt to give an identical reply.
+Batching concurrent requests inside one server is a known source of output
+drift, while separate single-request instances measured **24/24 identical**
+outputs against a single instance, at 2.05x throughput; three instances fill
+16.2 of 20 GB. A per-placement limiter (the industry runner's design) would let
+three workers jointly exceed Gemini's 10 RPM, which set the last campaign's pace.

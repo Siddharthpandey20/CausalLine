@@ -41,3 +41,9 @@ artifacts/industry_validation/LATEST
 # run staged mid-campaign is noise, and the final commit carries everything.
 artifacts/industry_validation/*/
 !artifacts/industry_validation/.gitkeep
+
+# Competitor benchmark: same convention -- commit a run with `git add -f` once
+# it finishes; stub rehearsals and the LATEST pointer are never committed.
+artifacts/competitor_benchmark/*/
+artifacts/competitor_benchmark/LATEST*
+competitor.log
