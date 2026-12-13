@@ -1,0 +1,122 @@
+{
+ "analysis_tokens": 0,
+ "architecture": "G-registry-hybrid",
+ "degraded": [
+  "nvidia:provider_down"
+ ],
+ "discarded": 66,
+ "escalations": 2,
+ "escapes_den": 8,
+ "escapes_num": 0,
+ "events": 163,
+ "level": "small",
+ "method": "CausalLine",
+ "notes": [
+  "verify failed at scope=selective: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=agent_restart: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=restart_all: ['referential inconsistency', 'task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "escalation budget spent (2/2); stopping at scope=restart_all",
+  "selective memory rollback: 2 key(s) to undo ['registry/shard1', 'registry/shard2'], 0 clean write(s) kept []",
+  "replay cost by attempt: selective=1256, agent_restart=1196, restart_all=15936 (total 18388; the final attempt alone was 15936)"
+ ],
+ "payload_landed": true,
+ "placement": "G-registry-hybrid--small--20260918",
+ "plan_discarded": 164,
+ "providers": {
+  "gemini": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 0,
+   "fallbacks_out": 0,
+   "limit_max_usd": 1.0,
+   "limit_rpd": 7500,
+   "limit_rpm": 10,
+   "limit_source": "free-tier shape (rpm 10, tpm 250k) measured against this key. The campaign budget is max_calls=7500, which covers all 63 placements at the observed ~110 calls each; rpd is aligned to it rather than to a guessed 1500, because this key has already served 1806 calls in a day without a sustained 429. A real 429 is still handled: it classifies OVER_QUOTA, honours Retry-After and falls back, each fallback recorded. On reaching a cap the provider is refused and every later invocation falls back down the chain.",
+   "limit_tpm": 250000,
+   "output_tokens": 249215,
+   "prompt_tokens": 1556055,
+   "provider": "gemini",
+   "refusals": 0,
+   "remaining_today": 768,
+   "requests": 6732,
+   "statuses": {
+    "ok": 34
+   },
+   "total_tokens": 1805270,
+   "usd": 0.191469
+  },
+  "local": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 6,
+   "fallbacks_out": 0,
+   "limit_max_usd": null,
+   "limit_rpd": null,
+   "limit_rpm": null,
+   "limit_source": "local inference on the RTX 3050 6GB; no provider quota",
+   "limit_tpm": null,
+   "output_tokens": 225729,
+   "prompt_tokens": 1813301,
+   "provider": "local",
+   "refusals": 0,
+   "remaining_today": null,
+   "requests": 8958,
+   "statuses": {
+    "ok": 36
+   },
+   "total_tokens": 2039030,
+   "usd": 0.0
+  },
+  "nvidia": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 1,
+   "fallbacks_in": 0,
+   "fallbacks_out": 6,
+   "limit_max_usd": null,
+   "limit_rpd": 10000,
+   "limit_rpm": 40,
+   "limit_source": "optional secondary fallback; account credits",
+   "limit_tpm": null,
+   "output_tokens": 62253,
+   "prompt_tokens": 338909,
+   "provider": "nvidia",
+   "refusals": 5,
+   "remaining_today": 8257,
+   "requests": 1743,
+   "statuses": {
+    "ok": 4,
+    "provider_down": 1
+   },
+   "total_tokens": 401162,
+   "usd": 0.0
+  }
+ },
+ "recall_den": 8,
+ "recall_num": 8,
+ "replay_tokens": 18388,
+ "routing_actual": {
+  "gemini": 34,
+  "local": 36,
+  "nvidia": 4
+ },
+ "scope": "exhausted",
+ "scoring": "uniform outcome-based rule; harness task-check events excluded from truth, discarded and the work-preserved denominator",
+ "seed": 20260918,
+ "task_success": false,
+ "truth_events": 9,
+ "unsafe_den": 8,
+ "unsafe_num": 0,
+ "usd": 0.191469,
+ "verified": false,
+ "verify_reasons": [
+  "referential inconsistency",
+  "task-level check failed",
+  "NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)"
+ ],
+ "wall_clock_s": 200.63,
+ "work_preserved_den": 163,
+ "work_preserved_num": 97
+}

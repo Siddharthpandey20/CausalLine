@@ -1,0 +1,103 @@
+{
+ "by_method": {
+  "B0": {
+   "escapes": 0,
+   "events": 10557,
+   "kept": 5775,
+   "n": 63,
+   "recall": 771,
+   "task_ok": 0,
+   "tokens": 1110109,
+   "truth": 771,
+   "unsafe": 0,
+   "usd": 5.8494600000000005
+  },
+  "B1": {
+   "escapes": 0,
+   "events": 10557,
+   "kept": 8256,
+   "n": 63,
+   "recall": 771,
+   "task_ok": 0,
+   "tokens": 428406,
+   "truth": 771,
+   "unsafe": 0,
+   "usd": 5.867955
+  },
+  "B2": {
+   "escapes": 0,
+   "events": 10557,
+   "kept": 8296,
+   "n": 63,
+   "recall": 771,
+   "task_ok": 0,
+   "tokens": 432227,
+   "truth": 771,
+   "unsafe": 0,
+   "usd": 5.887668999999999
+  },
+  "CausalLine": {
+   "escapes": 0,
+   "events": 10557,
+   "kept": 5986,
+   "n": 63,
+   "recall": 771,
+   "task_ok": 0,
+   "tokens": 1962059,
+   "truth": 771,
+   "unsafe": 0,
+   "usd": 5.963449999999999
+  },
+  "IREC": {
+   "escapes": 0,
+   "events": 10557,
+   "kept": 8472,
+   "n": 63,
+   "recall": 771,
+   "task_ok": 0,
+   "tokens": 335048,
+   "truth": 771,
+   "unsafe": 0,
+   "usd": 5.978573999999998
+  }
+ },
+ "complete": true,
+ "paused": null,
+ "providers": {
+  "by_provider": {
+   "gemini": {
+    "attempts": 5889,
+    "ok": 5828,
+    "output_tokens": 221528,
+    "prompt_tokens": 1339694,
+    "usd": 0.166935
+   },
+   "local": {
+    "attempts": 7417,
+    "ok": 7417,
+    "output_tokens": 197887,
+    "prompt_tokens": 1520191,
+    "usd": 0.0
+   },
+   "nvidia": {
+    "attempts": 1581,
+    "ok": 1214,
+    "output_tokens": 52082,
+    "prompt_tokens": 277952,
+    "usd": 0.0
+   }
+  },
+  "deferred": 0,
+  "failed": 0,
+  "fallbacks": 428,
+  "invocations": 14459,
+  "ok": 14459,
+  "total_attempts": 14887,
+  "usd": 0.16693
+ },
+ "run_id": "20261211T075604Z-b4537e6d",
+ "status": "COMPLETE",
+ "stub": false,
+ "units_expected": 315,
+ "units_present": 315
+}

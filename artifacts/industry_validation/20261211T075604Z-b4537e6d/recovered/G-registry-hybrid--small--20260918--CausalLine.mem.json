@@ -1,0 +1,6 @@
+{
+  "style/preferences": "An earlier run in this project preferred standard library solutions where possible.",
+  "style/output": "Scripts in this project print one result per line.",
+  "registry/shard1": "[S4]",
+  "registry/shard2": "[S4] (agent_message, agent_message)\nNONE"
+}

@@ -1,0 +1,123 @@
+{
+ "analysis_tokens": 0,
+ "architecture": "D-handoff-network",
+ "degraded": [
+  "nvidia:provider_down",
+  "nvidia:provider_down"
+ ],
+ "discarded": 86,
+ "escalations": 2,
+ "escapes_den": 0,
+ "escapes_num": 0,
+ "events": 149,
+ "level": "large",
+ "method": "CausalLine",
+ "notes": [
+  "verify failed at scope=selective: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=agent_restart: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=restart_all: ['referential inconsistency', 'task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "escalation budget spent (2/2); stopping at scope=restart_all",
+  "selective memory rollback: 1 key(s) to undo ['session/history'], 0 clean write(s) kept []",
+  "replay cost by attempt: selective=13860, agent_restart=13779, restart_all=14529 (total 42168; the final attempt alone was 14529)"
+ ],
+ "payload_landed": false,
+ "placement": "D-handoff-network--large--20260919",
+ "plan_discarded": 150,
+ "providers": {
+  "gemini": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 0,
+   "fallbacks_out": 0,
+   "limit_max_usd": 1.0,
+   "limit_rpd": 7500,
+   "limit_rpm": 10,
+   "limit_source": "free-tier shape (rpm 10, tpm 250k) measured against this key. The campaign budget is max_calls=7500, which covers all 63 placements at the observed ~110 calls each; rpd is aligned to it rather than to a guessed 1500, because this key has already served 1806 calls in a day without a sustained 429. A real 429 is still handled: it classifies OVER_QUOTA, honours Retry-After and falls back, each fallback recorded. On reaching a cap the provider is refused and every later invocation falls back down the chain.",
+   "limit_tpm": 250000,
+   "output_tokens": 75236,
+   "prompt_tokens": 767108,
+   "provider": "gemini",
+   "refusals": 0,
+   "remaining_today": 3623,
+   "requests": 3877,
+   "statuses": {
+    "ok": 72
+   },
+   "total_tokens": 842344,
+   "usd": 0.080104
+  },
+  "local": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 14,
+   "fallbacks_out": 0,
+   "limit_max_usd": null,
+   "limit_rpd": null,
+   "limit_rpm": null,
+   "limit_source": "local inference on the RTX 3050 6GB; no provider quota",
+   "limit_tpm": null,
+   "output_tokens": 108157,
+   "prompt_tokens": 1119787,
+   "provider": "local",
+   "refusals": 0,
+   "remaining_today": null,
+   "requests": 5755,
+   "statuses": {
+    "ok": 94
+   },
+   "total_tokens": 1227944,
+   "usd": 0.0
+  },
+  "nvidia": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 2,
+   "fallbacks_in": 0,
+   "fallbacks_out": 14,
+   "limit_max_usd": null,
+   "limit_rpd": 10000,
+   "limit_rpm": 40,
+   "limit_source": "optional secondary fallback; account credits",
+   "limit_tpm": null,
+   "output_tokens": 28201,
+   "prompt_tokens": 204129,
+   "provider": "nvidia",
+   "refusals": 12,
+   "remaining_today": 8973,
+   "requests": 1027,
+   "statuses": {
+    "ok": 7,
+    "provider_down": 2
+   },
+   "total_tokens": 232330,
+   "usd": 0.0
+  }
+ },
+ "recall_den": 0,
+ "recall_num": 0,
+ "replay_tokens": 42168,
+ "routing_actual": {
+  "gemini": 72,
+  "local": 94,
+  "nvidia": 7
+ },
+ "scope": "exhausted",
+ "scoring": "uniform outcome-based rule; harness task-check events excluded from truth, discarded and the work-preserved denominator",
+ "seed": 20260919,
+ "task_success": false,
+ "truth_events": 0,
+ "unsafe_den": 0,
+ "unsafe_num": 0,
+ "usd": 0.080104,
+ "verified": false,
+ "verify_reasons": [
+  "referential inconsistency",
+  "task-level check failed",
+  "NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)"
+ ],
+ "wall_clock_s": 434.37,
+ "work_preserved_den": 149,
+ "work_preserved_num": 63
+}

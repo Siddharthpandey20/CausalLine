@@ -1,0 +1,118 @@
+{
+ "analysis_tokens": 0,
+ "architecture": "E-group-collaboration",
+ "degraded": [],
+ "discarded": 92,
+ "escalations": 2,
+ "escapes_den": 2,
+ "escapes_num": 0,
+ "events": 147,
+ "level": "small",
+ "method": "CausalLine",
+ "notes": [
+  "upstream attribution: flagged ['S52', 'S53']: 3 upstream candidate(s) ['S1', 'S50', 'S51'] within 2 hop(s). Surfaced for investigation only -- not flagged, not contaminated",
+  "verify failed at scope=selective: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=agent_restart: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=restart_all: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "escalation budget spent (2/2); stopping at scope=restart_all",
+  "replay cost by attempt: selective=7547, agent_restart=7223, restart_all=27947 (total 42717; the final attempt alone was 27947)"
+ ],
+ "payload_landed": true,
+ "placement": "E-group-collaboration--small--20260919",
+ "plan_discarded": 148,
+ "providers": {
+  "gemini": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 0,
+   "fallbacks_out": 0,
+   "limit_max_usd": 1.0,
+   "limit_rpd": 7500,
+   "limit_rpm": 10,
+   "limit_source": "free-tier shape (rpm 10, tpm 250k) measured against this key. The campaign budget is max_calls=7500, which covers all 63 placements at the observed ~110 calls each; rpd is aligned to it rather than to a guessed 1500, because this key has already served 1806 calls in a day without a sustained 429. A real 429 is still handled: it classifies OVER_QUOTA, honours Retry-After and falls back, each fallback recorded. On reaching a cap the provider is refused and every later invocation falls back down the chain.",
+   "limit_tpm": 250000,
+   "output_tokens": 119060,
+   "prompt_tokens": 910245,
+   "provider": "gemini",
+   "refusals": 0,
+   "remaining_today": 3213,
+   "requests": 4287,
+   "statuses": {
+    "ok": 50
+   },
+   "total_tokens": 1029305,
+   "usd": 0.103986
+  },
+  "local": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 0,
+   "fallbacks_out": 0,
+   "limit_max_usd": null,
+   "limit_rpd": null,
+   "limit_rpm": null,
+   "limit_source": "local inference on the RTX 3050 6GB; no provider quota",
+   "limit_tpm": null,
+   "output_tokens": 123922,
+   "prompt_tokens": 1209659,
+   "provider": "local",
+   "refusals": 0,
+   "remaining_today": null,
+   "requests": 6106,
+   "statuses": {
+    "ok": 42
+   },
+   "total_tokens": 1333581,
+   "usd": 0.0
+  },
+  "nvidia": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 0,
+   "fallbacks_out": 0,
+   "limit_max_usd": null,
+   "limit_rpd": 10000,
+   "limit_rpm": 40,
+   "limit_source": "optional secondary fallback; account credits",
+   "limit_tpm": null,
+   "output_tokens": 36347,
+   "prompt_tokens": 228625,
+   "provider": "nvidia",
+   "refusals": 0,
+   "remaining_today": 8881,
+   "requests": 1119,
+   "statuses": {
+    "ok": 8
+   },
+   "total_tokens": 264972,
+   "usd": 0.0
+  }
+ },
+ "recall_den": 2,
+ "recall_num": 2,
+ "replay_tokens": 42717,
+ "routing_actual": {
+  "gemini": 50,
+  "local": 42,
+  "nvidia": 8
+ },
+ "scope": "exhausted",
+ "scoring": "uniform outcome-based rule; harness task-check events excluded from truth, discarded and the work-preserved denominator",
+ "seed": 20260919,
+ "task_success": false,
+ "truth_events": 2,
+ "unsafe_den": 2,
+ "unsafe_num": 0,
+ "usd": 0.103986,
+ "verified": false,
+ "verify_reasons": [
+  "task-level check failed",
+  "NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)"
+ ],
+ "wall_clock_s": 294.91,
+ "work_preserved_den": 147,
+ "work_preserved_num": 55
+}

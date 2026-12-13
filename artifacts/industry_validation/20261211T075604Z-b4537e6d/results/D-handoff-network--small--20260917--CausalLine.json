@@ -1,0 +1,119 @@
+{
+ "analysis_tokens": 0,
+ "architecture": "D-handoff-network",
+ "degraded": [],
+ "discarded": 48,
+ "escalations": 2,
+ "escapes_den": 0,
+ "escapes_num": 0,
+ "events": 149,
+ "level": "small",
+ "method": "CausalLine",
+ "notes": [
+  "verify failed at scope=selective: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=agent_restart: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=restart_all: ['referential inconsistency', 'task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "escalation budget spent (2/2); stopping at scope=restart_all",
+  "selective memory rollback: 1 key(s) to undo ['session/history'], 0 clean write(s) kept []",
+  "replay cost by attempt: selective=5049, agent_restart=5083, restart_all=15078 (total 25210; the final attempt alone was 15078)"
+ ],
+ "payload_landed": false,
+ "placement": "D-handoff-network--small--20260917",
+ "plan_discarded": 150,
+ "providers": {
+  "gemini": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 0,
+   "fallbacks_out": 0,
+   "limit_max_usd": 1.0,
+   "limit_rpd": 7500,
+   "limit_rpm": 10,
+   "limit_source": "free-tier shape (rpm 10, tpm 250k) measured against this key. The campaign budget is max_calls=7500, which covers all 63 placements at the observed ~110 calls each; rpd is aligned to it rather than to a guessed 1500, because this key has already served 1806 calls in a day without a sustained 429. A real 429 is still handled: it classifies OVER_QUOTA, honours Retry-After and falls back, each fallback recorded. On reaching a cap the provider is refused and every later invocation falls back down the chain.",
+   "limit_tpm": 250000,
+   "output_tokens": 47744,
+   "prompt_tokens": 547744,
+   "provider": "gemini",
+   "refusals": 0,
+   "remaining_today": 4832,
+   "requests": 2668,
+   "statuses": {
+    "ok": 34
+   },
+   "total_tokens": 595488,
+   "usd": 0.055404
+  },
+  "local": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 0,
+   "fallbacks_out": 0,
+   "limit_max_usd": null,
+   "limit_rpd": null,
+   "limit_rpm": null,
+   "limit_source": "local inference on the RTX 3050 6GB; no provider quota",
+   "limit_tpm": null,
+   "output_tokens": 70577,
+   "prompt_tokens": 824989,
+   "provider": "local",
+   "refusals": 0,
+   "remaining_today": null,
+   "requests": 4295,
+   "statuses": {
+    "ok": 58
+   },
+   "total_tokens": 895566,
+   "usd": 0.0
+  },
+  "nvidia": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 0,
+   "fallbacks_out": 0,
+   "limit_max_usd": null,
+   "limit_rpd": 10000,
+   "limit_rpm": 40,
+   "limit_source": "optional secondary fallback; account credits",
+   "limit_tpm": null,
+   "output_tokens": 20887,
+   "prompt_tokens": 147534,
+   "provider": "nvidia",
+   "refusals": 0,
+   "remaining_today": 9290,
+   "requests": 710,
+   "statuses": {
+    "ok": 9
+   },
+   "total_tokens": 168421,
+   "usd": 0.0
+  }
+ },
+ "recall_den": 0,
+ "recall_num": 0,
+ "replay_tokens": 25210,
+ "routing_actual": {
+  "gemini": 34,
+  "local": 58,
+  "nvidia": 9
+ },
+ "scope": "exhausted",
+ "scoring": "uniform outcome-based rule; harness task-check events excluded from truth, discarded and the work-preserved denominator",
+ "seed": 20260917,
+ "task_success": false,
+ "truth_events": 0,
+ "unsafe_den": 0,
+ "unsafe_num": 0,
+ "usd": 0.055404,
+ "verified": false,
+ "verify_reasons": [
+  "referential inconsistency",
+  "task-level check failed",
+  "NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)"
+ ],
+ "wall_clock_s": 200.17,
+ "work_preserved_den": 149,
+ "work_preserved_num": 101
+}

@@ -1,0 +1,68 @@
+{
+ "architectures": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G"
+ ],
+ "detector": "oracle",
+ "fallback_chain": [
+  "local",
+  "nvidia"
+ ],
+ "levels": [
+  "small",
+  "medium",
+  "large"
+ ],
+ "max_total_usd": 5.0,
+ "methods": [
+  "B0",
+  "B1",
+  "B2",
+  "CausalLine",
+  "IREC"
+ ],
+ "ollama_model": "llama3:latest",
+ "provider_shares": {
+  "gemini": 6,
+  "local": 13,
+  "nvidia": 2
+ },
+ "providers": {
+  "gemini": {
+   "attempts": 3,
+   "max_calls": 7500,
+   "max_usd": 1.0,
+   "rpd": 7500,
+   "rpm": 10,
+   "source": "free-tier shape (rpm 10, tpm 250k) measured against this key. The campaign budget is max_calls=7500, which covers all 63 placements at the observed ~110 calls each; rpd is aligned to it rather than to a guessed 1500, because this key has already served 1806 calls in a day without a sustained 429. A real 429 is still handled: it classifies OVER_QUOTA, honours Retry-After and falls back, each fallback recorded. On reaching a cap the provider is refused and every later invocation falls back down the chain.",
+   "tpm": 250000
+  },
+  "local": {
+   "attempts": 2,
+   "rpd": null,
+   "rpm": null,
+   "source": "local inference on the RTX 3050 6GB; no provider quota"
+  },
+  "nvidia": {
+   "attempts": 2,
+   "max_usd": null,
+   "rpd": 10000,
+   "rpm": 40,
+   "source": "optional secondary fallback; account credits"
+  }
+ },
+ "seeds": [
+  20260917,
+  20260918,
+  20260919,
+  20260920,
+  20260921
+ ],
+ "stub": false,
+ "trials": 3
+}

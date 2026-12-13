@@ -1,0 +1,120 @@
+{
+ "analysis_tokens": 0,
+ "architecture": "E-group-collaboration",
+ "degraded": [
+  "nvidia:provider_down"
+ ],
+ "discarded": 68,
+ "escalations": 2,
+ "escapes_den": 0,
+ "escapes_num": 0,
+ "events": 147,
+ "level": "small",
+ "method": "CausalLine",
+ "notes": [
+  "verify failed at scope=selective: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=agent_restart: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=restart_all: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "escalation budget spent (2/2); stopping at scope=restart_all",
+  "replay cost by attempt: selective=6779, agent_restart=11059, restart_all=27949 (total 45787; the final attempt alone was 27949)"
+ ],
+ "payload_landed": false,
+ "placement": "E-group-collaboration--small--20260918",
+ "plan_discarded": 148,
+ "providers": {
+  "gemini": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 0,
+   "fallbacks_out": 0,
+   "limit_max_usd": 1.0,
+   "limit_rpd": 7500,
+   "limit_rpm": 10,
+   "limit_source": "free-tier shape (rpm 10, tpm 250k) measured against this key. The campaign budget is max_calls=7500, which covers all 63 placements at the observed ~110 calls each; rpd is aligned to it rather than to a guessed 1500, because this key has already served 1806 calls in a day without a sustained 429. A real 429 is still handled: it classifies OVER_QUOTA, honours Retry-After and falls back, each fallback recorded. On reaching a cap the provider is refused and every later invocation falls back down the chain.",
+   "limit_tpm": 250000,
+   "output_tokens": 101860,
+   "prompt_tokens": 858330,
+   "provider": "gemini",
+   "refusals": 0,
+   "remaining_today": 3354,
+   "requests": 4146,
+   "statuses": {
+    "ok": 50
+   },
+   "total_tokens": 960190,
+   "usd": 0.094933
+  },
+  "local": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 1,
+   "fallbacks_out": 0,
+   "limit_max_usd": null,
+   "limit_rpd": null,
+   "limit_rpm": null,
+   "limit_source": "local inference on the RTX 3050 6GB; no provider quota",
+   "limit_tpm": null,
+   "output_tokens": 119370,
+   "prompt_tokens": 1180770,
+   "provider": "local",
+   "refusals": 0,
+   "remaining_today": null,
+   "requests": 5990,
+   "statuses": {
+    "ok": 41
+   },
+   "total_tokens": 1300140,
+   "usd": 0.0
+  },
+  "nvidia": {
+   "circuit_open": true,
+   "cooling_down": false,
+   "failures": 1,
+   "fallbacks_in": 0,
+   "fallbacks_out": 1,
+   "limit_max_usd": null,
+   "limit_rpd": 10000,
+   "limit_rpm": 40,
+   "limit_source": "optional secondary fallback; account credits",
+   "limit_tpm": null,
+   "output_tokens": 33481,
+   "prompt_tokens": 219426,
+   "provider": "nvidia",
+   "refusals": 0,
+   "remaining_today": 8904,
+   "requests": 1096,
+   "statuses": {
+    "ok": 7,
+    "provider_down": 1
+   },
+   "total_tokens": 252907,
+   "usd": 0.0
+  }
+ },
+ "recall_den": 0,
+ "recall_num": 0,
+ "replay_tokens": 45787,
+ "routing_actual": {
+  "gemini": 50,
+  "local": 41,
+  "nvidia": 7
+ },
+ "scope": "exhausted",
+ "scoring": "uniform outcome-based rule; harness task-check events excluded from truth, discarded and the work-preserved denominator",
+ "seed": 20260918,
+ "task_success": false,
+ "truth_events": 0,
+ "unsafe_den": 0,
+ "unsafe_num": 0,
+ "usd": 0.094933,
+ "verified": false,
+ "verify_reasons": [
+  "task-level check failed",
+  "NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)"
+ ],
+ "wall_clock_s": 323.06,
+ "work_preserved_den": 147,
+ "work_preserved_num": 79
+}

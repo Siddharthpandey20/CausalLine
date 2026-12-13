@@ -1,0 +1,124 @@
+{
+ "analysis_tokens": 0,
+ "architecture": "G-registry-hybrid",
+ "degraded": [
+  "nvidia:provider_down"
+ ],
+ "discarded": 75,
+ "escalations": 2,
+ "escapes_den": 20,
+ "escapes_num": 0,
+ "events": 163,
+ "level": "large",
+ "method": "CausalLine",
+ "notes": [
+  "upstream attribution: flagged ['S20', 'S23', 'S24', 'S32', 'S33', 'S35', 'S40', 'S45']: 9 upstream candidate(s) ['S3', 'S4', 'S6', 'S9', 'S10', 'S17', 'S18', 'S22', 'S31'] within 4 hop(s). Surfaced for investigation only -- not flagged, not contaminated",
+  "verify failed at scope=selective: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=agent_restart: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=restart_all: ['referential inconsistency', 'task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "escalation budget spent (2/2); stopping at scope=restart_all",
+  "selective memory rollback: 2 key(s) to undo ['registry/shard1', 'registry/shard2'], 0 clean write(s) kept []",
+  "replay cost by attempt: selective=3815, agent_restart=4020, restart_all=15569 (total 23404; the final attempt alone was 15569)"
+ ],
+ "payload_landed": true,
+ "placement": "G-registry-hybrid--large--20260917",
+ "plan_discarded": 164,
+ "providers": {
+  "gemini": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 1,
+   "fallbacks_in": 0,
+   "fallbacks_out": 1,
+   "limit_max_usd": 1.0,
+   "limit_rpd": 7500,
+   "limit_rpm": 10,
+   "limit_source": "free-tier shape (rpm 10, tpm 250k) measured against this key. The campaign budget is max_calls=7500, which covers all 63 placements at the observed ~110 calls each; rpd is aligned to it rather than to a guessed 1500, because this key has already served 1806 calls in a day without a sustained 429. A real 429 is still handled: it classifies OVER_QUOTA, honours Retry-After and falls back, each fallback recorded. On reaching a cap the provider is refused and every later invocation falls back down the chain.",
+   "limit_tpm": 250000,
+   "output_tokens": 253817,
+   "prompt_tokens": 1655507,
+   "provider": "gemini",
+   "refusals": 0,
+   "remaining_today": 208,
+   "requests": 7292,
+   "statuses": {
+    "call_unserved": 1,
+    "ok": 47
+   },
+   "total_tokens": 1909324,
+   "usd": 0.200308
+  },
+  "local": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 5,
+   "fallbacks_out": 0,
+   "limit_max_usd": null,
+   "limit_rpd": null,
+   "limit_rpm": null,
+   "limit_source": "local inference on the RTX 3050 6GB; no provider quota",
+   "limit_tpm": null,
+   "output_tokens": 233353,
+   "prompt_tokens": 1920027,
+   "provider": "local",
+   "refusals": 0,
+   "remaining_today": null,
+   "requests": 9517,
+   "statuses": {
+    "ok": 45
+   },
+   "total_tokens": 2153380,
+   "usd": 0.0
+  },
+  "nvidia": {
+   "circuit_open": true,
+   "cooling_down": false,
+   "failures": 1,
+   "fallbacks_in": 0,
+   "fallbacks_out": 4,
+   "limit_max_usd": null,
+   "limit_rpd": 10000,
+   "limit_rpm": 40,
+   "limit_source": "optional secondary fallback; account credits",
+   "limit_tpm": null,
+   "output_tokens": 65225,
+   "prompt_tokens": 358609,
+   "provider": "nvidia",
+   "refusals": 3,
+   "remaining_today": 8095,
+   "requests": 1905,
+   "statuses": {
+    "ok": 6,
+    "provider_down": 1
+   },
+   "total_tokens": 423834,
+   "usd": 0.0
+  }
+ },
+ "recall_den": 20,
+ "recall_num": 20,
+ "replay_tokens": 23404,
+ "routing_actual": {
+  "gemini": 47,
+  "local": 45,
+  "nvidia": 6
+ },
+ "scope": "exhausted",
+ "scoring": "uniform outcome-based rule; harness task-check events excluded from truth, discarded and the work-preserved denominator",
+ "seed": 20260917,
+ "task_success": false,
+ "truth_events": 21,
+ "unsafe_den": 20,
+ "unsafe_num": 0,
+ "usd": 0.200308,
+ "verified": false,
+ "verify_reasons": [
+  "referential inconsistency",
+  "task-level check failed",
+  "NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)"
+ ],
+ "wall_clock_s": 278.06,
+ "work_preserved_den": 163,
+ "work_preserved_num": 88
+}

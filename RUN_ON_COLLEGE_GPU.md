@@ -172,9 +172,22 @@ python -m pytest tests/ -q            # expect: 733 passed, 1 skipped
 
 ## Step 6 — launch
 
+**Windows: set `OLLAMA_HOST` to `127.0.0.1` in the shell first.** Through
+`localhost`, every local call loses ~2 s to an IPv6 → IPv4 fallback (measured:
+2.42 s per call vs 0.23 s). Putting it in `.env` does **not** work for this
+runner — the local client is built before `.env` is loaded.
+
+```powershell
+$env:OLLAMA_HOST="http://127.0.0.1:11434"     # Windows PowerShell, same shell as the launch
+```
+
 ```bash
 python -m experiments.industry_validation run --config configs/industry_validation.json
 ```
+
+Do not write `.env` with PowerShell's `Set-Content -Encoding utf8`: it adds a
+byte-order mark, and the first key in the file (`GEMINI_API_KEY`) is then not
+found.
 
 That is the whole campaign: **7 architectures × 3 contamination levels ×
 3 trials × 5 recovery methods = 63 placements, 315 recovery units.**

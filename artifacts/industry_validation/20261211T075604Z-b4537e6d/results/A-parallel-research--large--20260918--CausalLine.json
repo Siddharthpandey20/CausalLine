@@ -1,0 +1,119 @@
+{
+ "analysis_tokens": 0,
+ "architecture": "A-parallel-research",
+ "degraded": [],
+ "discarded": 102,
+ "escalations": 2,
+ "escapes_den": 44,
+ "escapes_num": 0,
+ "events": 175,
+ "level": "large",
+ "method": "CausalLine",
+ "notes": [
+  "upstream attribution: flagged ['S11', 'S12', 'S20', 'S21', 'S25', 'S28', 'S31', 'S34']: 7 upstream candidate(s) ['S1', 'S4', 'S5', 'S6', 'S7', 'S10', 'S19'] within 2 hop(s). Surfaced for investigation only -- not flagged, not contaminated",
+  "verify failed at scope=selective: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=agent_restart: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "verify failed at scope=restart_all: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']",
+  "escalation budget spent (2/2); stopping at scope=restart_all",
+  "selective memory rollback: 1 key(s) to undo ['research/plan'], 0 clean write(s) kept []",
+  "replay cost by attempt: selective=10324, agent_restart=10343, restart_all=15365 (total 36032; the final attempt alone was 15365)"
+ ],
+ "payload_landed": true,
+ "placement": "A-parallel-research--large--20260918",
+ "plan_discarded": 176,
+ "providers": {
+  "gemini": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 0,
+   "fallbacks_out": 0,
+   "limit_max_usd": 1.0,
+   "limit_rpd": 7500,
+   "limit_rpm": 10,
+   "limit_source": "free-tier shape (rpm 10, tpm 250k) measured against this key. The campaign budget is max_calls=7500, which covers all 63 placements at the observed ~110 calls each; rpd is aligned to it rather than to a guessed 1500, because this key has already served 1806 calls in a day without a sustained 429. A real 429 is still handled: it classifies OVER_QUOTA, honours Retry-After and falls back, each fallback recorded. On reaching a cap the provider is refused and every later invocation falls back down the chain.",
+   "limit_tpm": 250000,
+   "output_tokens": 23683,
+   "prompt_tokens": 183102,
+   "provider": "gemini",
+   "refusals": 0,
+   "remaining_today": 6705,
+   "requests": 795,
+   "statuses": {
+    "ok": 48
+   },
+   "total_tokens": 206785,
+   "usd": 0.020838
+  },
+  "local": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 0,
+   "fallbacks_out": 0,
+   "limit_max_usd": null,
+   "limit_rpd": null,
+   "limit_rpm": null,
+   "limit_source": "local inference on the RTX 3050 6GB; no provider quota",
+   "limit_tpm": null,
+   "output_tokens": 23715,
+   "prompt_tokens": 239703,
+   "provider": "local",
+   "refusals": 0,
+   "remaining_today": null,
+   "requests": 1281,
+   "statuses": {
+    "ok": 83
+   },
+   "total_tokens": 263418,
+   "usd": 0.0
+  },
+  "nvidia": {
+   "circuit_open": false,
+   "cooling_down": false,
+   "failures": 0,
+   "fallbacks_in": 0,
+   "fallbacks_out": 0,
+   "limit_max_usd": null,
+   "limit_rpd": 10000,
+   "limit_rpm": 40,
+   "limit_source": "optional secondary fallback; account credits",
+   "limit_tpm": null,
+   "output_tokens": 8006,
+   "prompt_tokens": 42662,
+   "provider": "nvidia",
+   "refusals": 0,
+   "remaining_today": 9809,
+   "requests": 191,
+   "statuses": {
+    "ok": 13
+   },
+   "total_tokens": 50668,
+   "usd": 0.0
+  }
+ },
+ "recall_den": 44,
+ "recall_num": 44,
+ "replay_tokens": 36032,
+ "routing_actual": {
+  "gemini": 48,
+  "local": 83,
+  "nvidia": 13
+ },
+ "scope": "exhausted",
+ "scoring": "uniform outcome-based rule; harness task-check events excluded from truth, discarded and the work-preserved denominator",
+ "seed": 20260918,
+ "task_success": false,
+ "truth_events": 44,
+ "unsafe_den": 44,
+ "unsafe_num": 0,
+ "usd": 0.020838,
+ "verified": false,
+ "verify_reasons": [
+  "task-level check failed",
+  "NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)"
+ ],
+ "wall_clock_s": 394.97,
+ "work_preserved_den": 175,
+ "work_preserved_num": 73
+}

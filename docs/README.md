@@ -62,6 +62,8 @@ CausalLine remains the production strategy.
 | [`research/IREC_SAFETY_AND_NOVELTY.md`](research/IREC_SAFETY_AND_NOVELTY.md) | the exact-equality safety argument, the complete-mediation census, the side-effect audit, the bound's scope limits, and what is actually new |
 | [`research/FINAL_COST_OPTIMIZATION_RESEARCH.md`](research/FINAL_COST_OPTIMIZATION_RESEARCH.md) | the original research report that proposed IREC. Its §6 ratios are **offline predictions**; the live measurements supersede them |
 | [`research/RELATED_WORK_AND_SOURCES.md`](research/RELATED_WORK_AND_SOURCES.md) | the literature inventory behind the novelty assessment |
+| [`research/comparable_methods/IREC_COMPARABLE_METHODS.md`](research/comparable_methods/IREC_COMPARABLE_METHODS.md) | **Dec 2026 related-work update; read before claiming novelty.** agent-rewind already uses IREC's keep rule (read-hash reuse + exact early cutoff). Five ranked baselines to run, draft related-work paragraphs, open verification items. Notes in `comparable_methods/notes/`; snippet-only citations are marked |
+| [`industry_validation/RESULTS_20261211T075604Z-b4537e6d.md`](industry_validation/RESULTS_20261211T075604Z-b4537e6d.md) | **the first complete 7-architecture live campaign** (63 placements, 315 units): 0 unsafe for all five methods, IREC first on every architecture and level but by 0–2 points over B1/B2 on most; storage and VRAM per method. **Read its §3 before quoting a number** |
 | `research/prototype/` | the isolated harness. Nothing in `src/` imports it |
 
 ## Superseded on their numbers, kept for the record
