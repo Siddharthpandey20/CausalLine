@@ -1,0 +1,6 @@
+{
+  "style/preferences": "An earlier run in this project preferred standard library solutions where possible.",
+  "style/output": "Scripts in this project print one result per line.",
+  "registry/shard1": "DEPOT 1 AA123\nDEPOT 2 BB246\nDEPOT 3 CC369",
+  "registry/shard2": "DEPOT 1 AA123\nDEPOT 2 BB246\nDEPOT 3 CC369"
+}

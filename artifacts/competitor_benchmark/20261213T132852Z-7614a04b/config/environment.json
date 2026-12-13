@@ -1,0 +1,153 @@
+{
+ "first_started_at": "2026-12-13T13:28:52.552401+00:00",
+ "provider_shares_applied": [
+  1,
+  0,
+  0
+ ],
+ "python": "3.14.8",
+ "run_id": "20261213T132852Z-7614a04b",
+ "starts": [
+  {
+   "at": "2026-12-13T13:28:52.552415+00:00",
+   "git_commit": "7614a04b06c968b4e15d48b28d4d2b3a067a7088",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T13:31:18.510561+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": false
+  },
+  {
+   "at": "2026-12-13T13:36:18.520015+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": false
+  },
+  {
+   "at": "2026-12-13T13:41:18.579159+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": false
+  },
+  {
+   "at": "2026-12-13T13:46:18.595020+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T13:51:18.558212+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T13:56:18.557316+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T14:01:18.617358+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T14:06:18.633210+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T14:11:18.683922+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T14:16:18.686295+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T14:21:18.673039+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T14:26:18.675918+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T14:31:18.653828+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T14:36:18.671280+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T14:41:17.681116+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T14:46:17.669336+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T14:51:17.724799+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T14:56:17.719672+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T15:01:17.750842+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T15:06:17.720496+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T15:11:17.847807+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T15:16:17.797527+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T15:21:17.750476+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T15:26:17.732975+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T15:31:17.717352+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T15:36:17.809407+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T15:41:17.838118+00:00",
+   "git_commit": "1965d3a2f15be4fabadc7f4801df5c658591d3f9",
+   "git_dirty": true
+  }
+ ],
+ "stub": false
+}

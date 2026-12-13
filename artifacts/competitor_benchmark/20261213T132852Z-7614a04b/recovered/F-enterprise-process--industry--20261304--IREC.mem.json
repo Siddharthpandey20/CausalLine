@@ -1,0 +1,5 @@
+{
+  "style/preferences": "An earlier run in this project preferred standard library solutions where possible.",
+  "style/output": "Scripts in this project print one result per line.",
+  "process/full_plan": "Here are the depot records:\n\n[S1]\n[S1]\nNONE\nAA7\nBB4\nCC1\nDD8\nEE5\nFF2"
+}

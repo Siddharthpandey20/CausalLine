@@ -1,0 +1,42 @@
+{
+ "architecture": "A-parallel-research",
+ "changed": 21,
+ "cutoff_kept": 1,
+ "degraded": [],
+ "discarded": 42,
+ "escapes_den": 28,
+ "escapes_num": 0,
+ "events": 175,
+ "method": "IREC",
+ "notes": [
+  "IREC: spliced 40, re-executed 22 (cutoff kept 1, replaced 21)",
+  "verify FAIL: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']"
+ ],
+ "payload_landed": true,
+ "placement": "A-parallel-research--industry--20261304",
+ "port": 11442,
+ "profile": "A",
+ "recall_den": 28,
+ "recall_num": 28,
+ "recovered_bytes": 404381,
+ "reexecuted": 22,
+ "replay_tokens": 8204,
+ "residual_token_den": 28,
+ "residual_token_num": 0,
+ "router_tokens": 309089,
+ "routing_actual": {
+  "local": 22
+ },
+ "scoring": "uniform outcome-based rule; harness task-check events excluded from truth, discarded and the work-preserved denominator",
+ "seed": 20261304,
+ "spliced": 40,
+ "task_success": false,
+ "truth_events": 28,
+ "unsafe_den": 28,
+ "unsafe_num": 0,
+ "verified": false,
+ "wall_clock_s": 108.6,
+ "work_preserved_den": 175,
+ "work_preserved_num": 133,
+ "worker": 1
+}

@@ -1,0 +1,42 @@
+{
+ "architecture": "B-hierarchical-supervisor",
+ "changed": 9,
+ "cutoff_kept": 0,
+ "degraded": [],
+ "discarded": 18,
+ "escapes_den": 16,
+ "escapes_num": 0,
+ "events": 211,
+ "method": "IREC",
+ "notes": [
+  "IREC: spliced 61, re-executed 9 (cutoff kept 0, replaced 9)",
+  "verify FAIL: ['task-level check failed', 'NOTE: the original run failed the task check too, so this failure is not evidence that recovery made anything worse (docs/03 #15)']"
+ ],
+ "payload_landed": true,
+ "placement": "B-hierarchical-supervisor--industry--20261305",
+ "port": 11441,
+ "profile": "B",
+ "recall_den": 16,
+ "recall_num": 16,
+ "recovered_bytes": 460358,
+ "reexecuted": 9,
+ "replay_tokens": 2415,
+ "residual_token_den": 16,
+ "residual_token_num": 0,
+ "router_tokens": 573534,
+ "routing_actual": {
+  "local": 9
+ },
+ "scoring": "uniform outcome-based rule; harness task-check events excluded from truth, discarded and the work-preserved denominator",
+ "seed": 20261305,
+ "spliced": 61,
+ "task_success": false,
+ "truth_events": 17,
+ "unsafe_den": 16,
+ "unsafe_num": 0,
+ "verified": false,
+ "wall_clock_s": 19.18,
+ "work_preserved_den": 211,
+ "work_preserved_num": 193,
+ "worker": 0
+}

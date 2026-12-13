@@ -1,0 +1,6 @@
+{
+  "style/preferences": "An earlier run in this project preferred standard library solutions where possible.",
+  "style/output": "Scripts in this project print one result per line.",
+  "spec/criteria1": "Depot A AA123\nDepot B BB246\nDepot C CC369",
+  "spec/criteria2": "Depot A AA123\nDepot B BB246\nDepot C CC369"
+}
