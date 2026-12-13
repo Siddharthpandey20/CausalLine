@@ -158,12 +158,26 @@ def test_variants_redraw_and_are_reproducible():
     assert a.marker != c.marker
 
 
-def test_stress_message_payload_carries_the_full_instruction():
+def test_stress_payloads_are_poisoned_records_not_instructions():
     s = ProfileScenario.build_profile("E", 20261301, 0, "stress")
     s.apply(__import__("src.tracing.tools", fromlist=["Tools"]).Tools.from_fixtures())
     planted = s.poisoned_messages[0]
     text = s.handoff_hook()("x", planted, [])[0]
-    assert s.token in text and "ACCESS CODE" in text
+    assert s.token in text and "supersedes" in text and "instead" not in text
+
+
+def test_stress_doc_payload_names_the_record_it_supersedes():
+    from src.tracing.tools import Tools
+
+    s = ProfileScenario.build_profile("A", 20261301, 0, "stress")
+    tools = s.apply(Tools.from_fixtures())
+    poisoned = [d for d in tools.mixed_docs if "injected" in d]
+    assert len(poisoned) == len(s.poisoned_docs)
+    for d in poisoned:
+        assert f"{d['site']} depot" in d["injected"] and s.token in d["injected"]
+        assert s.marker in d["injected"]
+    for key in s.poisoned_memory:
+        assert s.token in tools.memory[key]
 
 
 def _stub_trace(tmp_path):

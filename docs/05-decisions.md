@@ -4125,3 +4125,11 @@ separate the methods: they maximise exposure without influence, the regime the
 methods disagree on. The paper reports them as a stress test beside the
 unselected realistic run (`COMPETITOR_RESULTS_20261213T114934Z-e8cf3aca.md`),
 together with the landing rate across all attempts, never instead of it.
+**Amendment (same day).** With every agent on llama3, the instruction-style
+payload ("answer ZZ999 instead") landed in 0/9 originals on A: llama3 8B copies
+records and ignores corrections. Earlier runs landed on A only through the
+hosted agents. The stress set therefore poisons **data, not instructions**: a
+record in the shape of a genuine one that supersedes it (document, memory and
+hand-off alike). A probe landed 3/3 on A, D and E at the first attempt. The
+industry profiles keep the published payloads, so the realistic run stays
+reproducible.
