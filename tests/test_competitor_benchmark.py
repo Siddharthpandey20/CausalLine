@@ -120,3 +120,147 @@ def test_resume_skips_finished_units_and_reruns_missing_ones(stub_root):
 
 def test_stub_and_real_runs_keep_separate_pointers():
     assert cb.latest_file(True) != cb.latest_file(False)
+
+
+# --------------------------------------------------------------------------
+# stress set, new competitors, landing gate, local-only
+# --------------------------------------------------------------------------
+
+import dataclasses
+
+from experiments.competitors import agent_quarantine, checkpoint_rollback, provenance_closure
+from experiments.industry_profiles import STRESS_PROFILES
+
+
+def test_every_stress_placement_is_valid_and_reaches_many_agents():
+    config = json.loads(Path("configs/competitor_stress.json").read_text())
+    assert config["local_only"] and config["landing_attempts"] > 1
+    for key in config["architectures"]:
+        for seed in config["seeds"]:
+            s = ProfileScenario.build_profile(key, seed, 0, "stress")
+            assert s.validate() == [], (key, seed)
+            assert len(s.expected_exposure()) >= 20, (key, seed)
+
+
+def test_industry_placements_are_unchanged_by_the_stress_set():
+    # The published industry run must stay reproducible.
+    s = ProfileScenario.build_profile("C", 20261213)
+    assert s.marker == "S3IND213" and s.variant == 0
+    assert s.placement() == ProfileScenario.build_profile(
+        "C", 20261213, 0, "industry").placement()
+
+
+def test_variants_redraw_and_are_reproducible():
+    a = ProfileScenario.build_profile("D", 20261301, 1, "stress")
+    b = ProfileScenario.build_profile("D", 20261301, 1, "stress")
+    c = ProfileScenario.build_profile("D", 20261301, 0, "stress")
+    assert a.placement() == b.placement()
+    assert a.marker != c.marker
+
+
+def test_stress_message_payload_carries_the_full_instruction():
+    s = ProfileScenario.build_profile("E", 20261301, 0, "stress")
+    s.apply(__import__("src.tracing.tools", fromlist=["Tools"]).Tools.from_fixtures())
+    planted = s.poisoned_messages[0]
+    text = s.handoff_hook()("x", planted, [])[0]
+    assert s.token in text and "ACCESS CODE" in text
+
+
+def _stub_trace(tmp_path):
+    """One real stub original, to check the discard rules on."""
+    from src.eval.arch_stub import DepotStub
+    from src.tracing.logger import read_trace
+    from src.tracing.pipeline import run_pipeline
+    from src.tracing.tools import Tools
+
+    s = ProfileScenario.build_profile("F", 20261301, 0, "stress")
+    tools = s.apply(Tools.from_fixtures(memory_path=tmp_path / "m.json"))
+    path = tmp_path / "t.jsonl"
+    run_pipeline(path, task=s.task, client=DepotStub(), tools=tools,
+                 attributor=None, handoff_hook=s.handoff_hook(),
+                 **s.workflow_kwargs)
+    trace = read_trace(path)
+    flagged = sorted({x.id for x in trace.sources if x.malicious})
+    if not flagged:                                  # as the runner does
+        from src.eval.attacks import label_malicious
+        flagged = sorted(label_malicious(path, s.marker))
+        trace = read_trace(path)
+    assert flagged, "the stub placement planted nothing"
+    return trace, flagged
+
+
+def test_checkpoint_rollback_is_a_time_suffix_containing_the_closure(tmp_path):
+    trace, flagged = _stub_trace(tmp_path)
+    assert flagged
+    rollback = checkpoint_rollback(trace, flagged)
+    order = [e.id for e in trace.events]
+    first = min(order.index(e) for e in rollback)
+    assert rollback == set(order[first:])           # everything after the point
+    assert provenance_closure(trace, flagged) <= rollback
+
+
+def test_agent_quarantine_is_the_b2_rule(tmp_path):
+    from src.eval.baselines import b2_topology_closure
+
+    trace, flagged = _stub_trace(tmp_path)
+    assert agent_quarantine(trace, flagged) == set(b2_topology_closure(trace, flagged))
+
+
+@pytest.fixture()
+def stress_root(tmp_path, monkeypatch):
+    monkeypatch.setattr(cb, "ARTIFACT_ROOT", tmp_path / "bench")
+    import src.eval.provider_budget as provider_budget
+    monkeypatch.setattr(provider_budget, "load_env", lambda *a, **k: None)
+    config = json.loads(Path("configs/competitor_stress.json").read_text())
+    config.update({"architectures": ["F"], "trials": 1, "workers": 1,
+                   "landing_attempts": 3})
+    path = tmp_path / "stress.json"
+    path.write_text(json.dumps(config))
+    return path
+
+
+def _force_landing(monkeypatch, pattern):
+    """ground_truth reports landed per `pattern`, one entry per call."""
+    real = cb.ground_truth
+    calls = iter(pattern)
+
+    def fake(original, flagged, token):
+        events, truth = real(original, flagged, token)
+        landed = next(calls, True)
+        return events, dataclasses.replace(truth, payload_landed=landed)
+    monkeypatch.setattr(cb, "ground_truth", fake)
+
+
+def test_landing_gate_redraws_until_the_attack_lands(stress_root, monkeypatch):
+    _force_landing(monkeypatch, [False, True])
+    assert _run(stress_root, "--new") == 0
+    root = cb.ARTIFACT_ROOT / cb.latest_file(True).read_text().strip()
+    attempts = [json.loads(l) for l in
+                next((root / "traces").glob("*.attempts.jsonl")).read_text().splitlines()]
+    assert [a["landed"] for a in attempts] == [False, True]
+    manifest = json.loads(next((root / "traces").glob("*.scenario.json")).read_text())
+    assert manifest["variant"] == 1 and manifest["landed"] is True
+    summary = json.loads((root / "reports" / "summary.json").read_text())
+    assert summary["landing"] == {"placements_landed": 1, "placements_with_original": 1,
+                                  "attempts": 2, "attempts_landed": 1}
+    assert summary["complete"] and summary["units_done"] == 6
+
+
+def test_landing_gate_gives_up_and_records_it(stress_root, monkeypatch):
+    _force_landing(monkeypatch, [False, False, False])
+    assert _run(stress_root, "--new") == 0
+    root = cb.ARTIFACT_ROOT / cb.latest_file(True).read_text().strip()
+    manifest = json.loads(next((root / "traces").glob("*.scenario.json")).read_text())
+    assert manifest["landed"] is False and manifest["attempts"] == 3
+    summary = json.loads((root / "reports" / "summary.json").read_text())
+    assert summary["landing"]["placements_landed"] == 0
+    assert all(row["n"] == 0 for row in summary["per_method_landed_only"].values())
+
+
+def test_local_only_routes_every_agent_to_local(stress_root):
+    assert _run(stress_root, "--new") == 0
+    root = cb.ARTIFACT_ROOT / cb.latest_file(True).read_text().strip()
+    manifest = json.loads(next((root / "traces").glob("*.scenario.json")).read_text())
+    assert set(manifest["routing_assigned"].values()) == {"local"}
+    for path in (root / "results").glob("*.json"):
+        assert set(json.loads(path.read_text())["routing_actual"]) <= {"local"}

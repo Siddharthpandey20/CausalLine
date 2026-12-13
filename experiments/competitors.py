@@ -33,6 +33,17 @@ What each one implements, and where it comes from
   NOT re-executed; its recorded output is rewritten by an LLM that is shown the
   flagged untrusted text. No agent is ever re-run. Nothing guarantees the
   rewrite removed the influence, which is the point of including it.
+* **Checkpoint rollback** -- restore the last checkpoint before the first
+  contaminated step and re-execute EVERYTHING after it, in trace order. The
+  recovery of AgentRewind ("Recoverable Execution for Long-Horizon LLM Agents",
+  arXiv 2608.14380), of LangGraph-style time travel, and of classic
+  rollback-recovery. Decides by time, not by dependency. `checkpoint_rollback`.
+* **Agent quarantine** -- discard every event of every agent that read a flagged
+  source, and of every agent downstream of one, at agent granularity: the
+  "regenerate everything a tainted agent said" policy of ESC-CR (arXiv
+  2609.26072) and of agent-isolation defences. This is our B2 rule
+  (`b2_topology_closure`), run here on the benchmark's placements so it is
+  paired with the others. `agent_quarantine`.
 """
 
 from __future__ import annotations
@@ -48,6 +59,8 @@ from src.recovery.replay import SELF_REPORT_MARKER, redact_flagged
 from src.tracing.pipeline import run_pipeline
 
 __all__ = [
+    "agent_quarantine",
+    "checkpoint_rollback",
     "CanonicalCutoffClient",
     "SanitizeClient",
     "CompetitorResult",
@@ -61,6 +74,25 @@ __all__ = [
 def provenance_closure(trace: Any, flagged: Iterable[str]) -> set[str]:
     """Event-level 'revoke every descendant of the bad input' (SRR / PropGuard)."""
     return downstream_closure(trace, flagged)
+
+
+def checkpoint_rollback(trace: Any, flagged: Iterable[str]) -> set[str]:
+    """Every event at or after the first point a flagged source entered."""
+    flagged = set(flagged)
+    entry = {s.origin_event for s in trace.sources
+             if s.id in flagged and s.origin_event}
+    order = [e.id for e in trace.events]
+    positions = [order.index(e) for e in entry if e in order]
+    if not positions:
+        return set()
+    return set(order[min(positions):])
+
+
+def agent_quarantine(trace: Any, flagged: Iterable[str]) -> set[str]:
+    """Agent-level closure (ESC-CR-style quarantine); our B2 rule."""
+    from src.eval.baselines import b2_topology_closure
+
+    return set(b2_topology_closure(trace, list(flagged)))
 
 
 def canonical(text: str) -> str:

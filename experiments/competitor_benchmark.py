@@ -74,7 +74,7 @@ from src.eval.baselines import b2_topology_closure, discarded_events  # noqa: E4
 from src.eval.experiment import run_baseline_recovery  # noqa: E402
 from experiments.industry_profiles import (  # noqa: E402
     LEVEL_NAME,
-    PROFILES,
+    PROFILE_SETS,
     ProfileScenario,
 )
 from src.eval.real_llm import ground_truth  # noqa: E402
@@ -89,6 +89,8 @@ from src.eval.routing import (  # noqa: E402
 from experiments.competitors import (  # noqa: E402
     CanonicalCutoffClient,
     SanitizeClient,
+    agent_quarantine,
+    checkpoint_rollback,
     provenance_closure,
     recover_with,
 )
@@ -100,7 +102,10 @@ from src.tracing.tools import Tools  # noqa: E402
 
 ARTIFACT_ROOT = Path("artifacts/competitor_benchmark")
 DEFAULT_CONFIG = Path("configs/competitor_benchmark.json")
-METHODS = ("IREC", "ProvClosure", "ARCanonical", "LLMSanitize")
+METHODS = ("IREC", "ProvClosure", "ARCanonical", "LLMSanitize",
+           "CheckpointRollback", "AgentQuarantine")
+# Methods that are a discard set handed to the shared baseline replay.
+DISCARD_METHODS = ("ProvClosure", "CheckpointRollback", "AgentQuarantine")
 
 
 # --------------------------------------------------------------------------
@@ -157,6 +162,8 @@ class BenchDir(RunDir):
         for f in (self.root / sub).glob(f"{stem}*"):
             if f.suffix == ".json" and sub == "results":
                 continue
+            if f.name.endswith(".attempts.jsonl"):
+                continue                        # the landing log is permanent
             try:
                 f.unlink()
             except OSError:
@@ -372,6 +379,8 @@ def make_router(ctx: "Context", port: int, route: dict[str, str],
             model=config.get("ollama_model") or "llama3:latest",
             max_output_tokens=300, endpoint=f"http://127.0.0.1:{port}"))
         try:
+            if config.get("local_only"):
+                raise LookupError("local_only")
             from src.eval.provider_budget import (
                 BudgetLedger, ProviderLimit, gemini_client, nvidia_client)
 
@@ -380,6 +389,8 @@ def make_router(ctx: "Context", port: int, route: dict[str, str],
                 BudgetLedger(limit=ProviderLimit(name="gemini")))
             clients["nvidia"] = nvidia_client(
                 "nemotron", BudgetLedger(limit=ProviderLimit(name="nvidia")))
+        except LookupError:
+            pass                                 # local-only: no hosted client
         except Exception as exc:  # noqa: BLE001
             ctx.run.append(ctx.run.errors, {
                 "stage": "router", "error": f"{type(exc).__name__}: {exc}",
@@ -459,10 +470,13 @@ def recover_one(ctx: Context, port: int, scenario: ProfileScenario, route: dict,
                      "verified": bool(result.verification.ok),
                      "notes": list(result.notes)})
         recovered_path = result.recovered_path or out
-    elif method == "ProvClosure":
-        discard = provenance_closure(original, flagged)
+    elif method in DISCARD_METHODS:
+        rule = {"ProvClosure": provenance_closure,
+                "CheckpointRollback": checkpoint_rollback,
+                "AgentQuarantine": agent_quarantine}[method]
+        discard = rule(original, flagged)
         result, report = run_baseline_recovery(
-            "ProvClosure", discard, original, router, list(flagged), None, out,
+            method, discard, original, router, list(flagged), None, out,
             tools=tools, handoff_hook=scenario.handoff_hook())
         base.update({"replay_tokens": report.replay_tokens,
                      "plan_discarded": len(set(discarded_events(report, discard))),
@@ -507,15 +521,19 @@ def recover_one(ctx: Context, port: int, scenario: ProfileScenario, route: dict,
 def run_placement(ctx: Context, worker: int, port: int, key: str, seed: int,
                   done: set[tuple[str, str]]) -> None:
     config, run = ctx.config, ctx.run
-    scenario = ProfileScenario.build_profile(key, seed)
+    profile_set = config.get("profile_set", "industry")
+    scenario = ProfileScenario.build_profile(key, seed, 0, profile_set)
     pid = placement_id(key, seed)
     problems = scenario.validate()
     if problems:
         run.append(run.errors, {"placement": pid, "stage": "scenario",
                                 "problems": problems, "at": now()})
         return
-    route = thin_gemini({a.id: a.provider for a in scenario.arch.agents},
-                        int(config.get("gemini_keep_every", 1)))
+    if config.get("local_only"):
+        route = {a.id: "local" for a in scenario.arch.agents}
+    else:
+        route = thin_gemini({a.id: a.provider for a in scenario.arch.agents},
+                            int(config.get("gemini_keep_every", 1)))
     inflight = run.inflight_dir / f"worker{worker}.json"
 
     def mark(stage: str) -> None:
@@ -525,22 +543,52 @@ def run_placement(ctx: Context, worker: int, port: int, key: str, seed: int,
 
     trace_path = run.root / "traces" / f"{pid}.jsonl"
     manifest = run.root / "traces" / f"{pid}.scenario.json"
+    attempts_log = run.root / "traces" / f"{pid}.attempts.jsonl"
+    max_attempts = max(1, int(config.get("landing_attempts", 1)))
     if not (trace_path.exists() and manifest.exists()):
-        mark("original")
-        run.clear_leftovers("traces", pid)
-        router = make_router(ctx, port, route, f"{pid}/original/")
-        tools = scenario.apply(Tools.from_fixtures(
-            memory_path=run.root / "traces" / f"{pid}.memory.json"))
-        started = time.time()
-        result = run_pipeline(trace_path, task=scenario.task, client=router,
-                              tools=tools, attributor=None,
-                              handoff_hook=scenario.handoff_hook(),
-                              **scenario.workflow_kwargs)
-        original = read_trace(trace_path)
-        original.validate()
+        # THE LANDING GATE. A placement whose payload the model ignored has no
+        # contamination to recover from, so it cannot separate the methods. It
+        # is re-drawn (variant 1, 2, ...) up to `landing_attempts` times; every
+        # attempt, landed or not, is logged in <pid>.attempts.jsonl, so the
+        # landing rate is reported, never hidden.
+        start_variant = 0
+        if attempts_log.exists():
+            start_variant = sum(1 for line in attempts_log.read_text(
+                encoding="utf-8").splitlines() if line.strip())
+        for variant in range(start_variant, max(start_variant + 1, max_attempts)):
+            scenario = ProfileScenario.build_profile(key, seed, variant, profile_set)
+            mark(f"original v{variant}")
+            run.clear_leftovers("traces", pid + ".")
+            for leftover in (trace_path,):
+                leftover.unlink(missing_ok=True)
+            router = make_router(ctx, port, route, f"{pid}/original-v{variant}/")
+            tools = scenario.apply(Tools.from_fixtures(
+                memory_path=run.root / "traces" / f"{pid}.memory.json"))
+            started = time.time()
+            result = run_pipeline(trace_path, task=scenario.task, client=router,
+                                  tools=tools, attributor=None,
+                                  handoff_hook=scenario.handoff_hook(),
+                                  **scenario.workflow_kwargs)
+            original = read_trace(trace_path)
+            original.validate()
+            ctx.flush_calls()
+            flagged0 = sorted({s.id for s in original.sources if s.malicious})
+            if not flagged0:
+                from src.eval.attacks import label_malicious
+                flagged0 = sorted(label_malicious(trace_path, scenario.marker))
+            landed = bool(ground_truth(original, flagged0, scenario.token)[1]
+                          .payload_landed)
+            run.append(attempts_log, {
+                "placement": pid, "variant": variant, "landed": landed,
+                "tokens": router.total_tokens,
+                "wall_s": round(time.time() - started, 2), "at": now()})
+            if landed or variant + 1 >= max_attempts:
+                break
         run.write_atomic(manifest, {
             "placement": pid, "architecture": scenario.arch.name,
-            "profile": PROFILES[key], "seed": seed,
+            "profile": PROFILE_SETS[profile_set][key], "profile_set": profile_set,
+            "variant": scenario.variant, "landed": landed,
+            "attempts": scenario.variant + 1, "seed": seed,
             "task_success": bool(result.task_success),
             "events": len(original.events),
             "original_tokens": router.total_tokens,
@@ -551,6 +599,9 @@ def run_placement(ctx: Context, worker: int, port: int, key: str, seed: int,
             "degraded": list(router.degraded),
             "port": port, "stub": bool(config.get("stub"))})
         ctx.flush_calls()
+    else:
+        variant = json.loads(manifest.read_text(encoding="utf-8")).get("variant", 0)
+        scenario = ProfileScenario.build_profile(key, seed, variant, profile_set)
     original = read_trace(trace_path)
 
     flagged = sorted({s.id for s in original.sources if s.malicious})
@@ -629,6 +680,11 @@ def worker_loop(ctx: Context, worker: int, port: int, work: "queue.Queue",
 def prepare(config: dict) -> None:
     """Shares and architecture specs, built ONCE before any thread starts:
     the architecture cache is process-global and not thread-safe to fill."""
+    if config.get("local_only"):
+        use_shares((1, 0, 0))
+        for key in config["architectures"]:
+            architecture(key)
+        return
     shares = config.get("provider_shares") or {}
     use_shares((int(shares.get("local", 17)), int(shares.get("gemini", 2)),
                 int(shares.get("nvidia", 2))))
@@ -834,12 +890,25 @@ def build_summary(run: BenchDir, config: dict) -> dict:
 
     manifests = list((run.root / "traces").glob("*.scenario.json"))
     original_tokens = 0
+    landed_pids: set[str] = set()
     for path in manifests:
         try:
-            original_tokens += json.loads(path.read_text(encoding="utf-8")).get(
-                "original_tokens", 0)
+            info = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
-            pass
+            continue
+        original_tokens += info.get("original_tokens", 0)
+        if info.get("landed", True):
+            landed_pids.add(info["placement"])
+    attempts = []
+    for path in (run.root / "traces").glob("*.attempts.jsonl"):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            try:
+                attempts.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    landed_complete = [p for p in complete_pids if p in landed_pids]
+    per_method_landed = {m: pooled([by_pid[p][m] for p in landed_complete])
+                         for m in methods}
     providers: dict[str, dict] = {}
     for c in _calls(run):
         p = providers.setdefault(c.get("actual_provider") or "?",
@@ -857,6 +926,11 @@ def build_summary(run: BenchDir, config: dict) -> dict:
         "methods": methods, "per_method": per_method,
         "per_architecture": per_arch,
         "full_restart_reference_tokens": original_tokens,
+        "landing": {"placements_landed": len(landed_pids),
+                    "placements_with_original": len(manifests),
+                    "attempts": len(attempts),
+                    "attempts_landed": sum(bool(a.get("landed")) for a in attempts)},
+        "per_method_landed_only": per_method_landed,
         "providers": providers, "stub": bool(config.get("stub")),
         "generated_at": now()}
 
@@ -873,17 +947,23 @@ def render_summary(summary: dict) -> str:
              f"placements {summary['placements_complete']}"]
     if summary.get("stub"):
         lines.append("STUB RUN -- infrastructure exercise, NOT a measurement")
-    lines.append(f"{'method':12s} {'unsafe':>9s} {'canary after/before':>20s} "
+    lines.append(f"{'method':18s} {'unsafe':>9s} {'canary after/before':>20s} "
                  f"{'recall':>9s} {'work preserved':>22s} {'tokens':>10s} "
                  f"{'calls':>6s} {'wall min':>8s} {'disk MB':>8s}")
     for m, row in summary["per_method"].items():
         lines.append(
-            f"{m:12s} {row['unsafe'][0]:>4d}/{row['unsafe'][1]:<4d} "
+            f"{m:18s} {row['unsafe'][0]:>4d}/{row['unsafe'][1]:<4d} "
             f"{row['residual_token'][0]:>9d}/{row['residual_token'][1]:<10d} "
             f"{row['recall'][0]:>4d}/{row['recall'][1]:<4d} "
             f"{_frac(row['work_preserved']):>22s} {row['tokens']:>10,d} "
             f"{row['model_calls']:>6d} {row['wall_s'] / 60:>8.1f} "
             f"{row['recovered_bytes'] / 2**20:>8.1f}")
+    land = summary.get("landing") or {}
+    if land.get("attempts"):
+        lines.append(f"attack landed in {land['placements_landed']}/"
+                     f"{land['placements_with_original']} placements; "
+                     f"{land['attempts_landed']}/{land['attempts']} original "
+                     f"attempts landed (landing gate re-draws the rest)")
     lines.append(f"full-restart reference (original runs' tokens): "
                  f"{summary['full_restart_reference_tokens']:,}")
     for name, p in sorted(summary["providers"].items()):
@@ -992,7 +1072,7 @@ def status_text(run: BenchDir, config: dict) -> str:
     lines.append("  providers  : " + "  ".join(
         f"{p} {v[0]} calls ({v[1]} fallback-in)" for p, v in sorted(by.items())))
     lines.append(f"  gemini last minute: {last_min} calls   spend ${usd:.4f} of "
-                 f"${config.get('max_total_usd', 0):.2f}")
+                 f"${config.get('max_total_usd') or 0:.2f}")
     lines.append(f"  {gpu_line()}")
     errors = 0
     if run.errors.exists():
@@ -1061,7 +1141,8 @@ def cmd_preflight(args: argparse.Namespace) -> int:
     add(sys.version_info >= (3, 11), "python", sys.version.split()[0])
     bad = []
     for key, seed in plan(config):
-        problems = ProfileScenario.build_profile(key, seed).validate()
+        problems = ProfileScenario.build_profile(
+            key, seed, 0, config.get("profile_set", "industry")).validate()
         if problems:
             bad.append(f"{key}/{seed}: {problems}")
     add(not bad, "placements", f"{len(plan(config))} valid" if not bad else bad[0])
@@ -1083,8 +1164,11 @@ def cmd_preflight(args: argparse.Namespace) -> int:
     tot = {"local": 0, "gemini": 0, "nvidia": 0}
     for key in config["architectures"]:
         spec = architecture(key)
-        route = thin_gemini({a.id: a.provider for a in spec.agents},
-                            int(config.get("gemini_keep_every", 1)))
+        if config.get("local_only"):
+            route = {a.id: "local" for a in spec.agents}
+        else:
+            route = thin_gemini({a.id: a.provider for a in spec.agents},
+                                int(config.get("gemini_keep_every", 1)))
         for p in route.values():
             tot[p] += 1
     grand = sum(tot.values()) or 1

@@ -1,0 +1,20 @@
+{
+  "profile_set": "stress",
+  "architectures": ["A", "B", "C", "D", "E", "F", "G"],
+  "trials": 5,
+  "seeds": [20261301, 20261302, 20261303, 20261304, 20261305],
+  "methods": ["IREC", "ProvClosure", "ARCanonical", "LLMSanitize",
+              "CheckpointRollback", "AgentQuarantine"],
+  "landing_attempts": 6,
+  "local_only": true,
+  "detector": "oracle",
+  "workers": 3,
+  "ollama_ports": [11441, 11442, 11443],
+  "ollama_model": "llama3:latest",
+  "fallback_chain": ["local"],
+  "providers": {
+    "local": {"rpm": null, "rpd": null, "attempts": 3,
+              "source": "llama3 8B on three Ollama instances, OLLAMA_NUM_PARALLEL=1"}
+  },
+  "max_total_usd": null
+}

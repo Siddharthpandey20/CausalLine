@@ -18,6 +18,7 @@
 .EXAMPLE
   .\scripts\start_competitor_benchmark.ps1                  # start or resume
   .\scripts\start_competitor_benchmark.ps1 -New             # force a new run
+  .\scripts\start_competitor_benchmark.ps1 -Config configs/competitor_stress.json -New
   .\scripts\start_competitor_benchmark.ps1 -InstallAutoResume
   .\scripts\start_competitor_benchmark.ps1 -UninstallAutoResume
 
@@ -25,6 +26,7 @@
   .venv\Scripts\python -m experiments.competitor_benchmark status --watch 30
 #>
 param(
+  [string]$Config = "configs/competitor_benchmark.json",
   [switch]$New,
   [switch]$InstallAutoResume,
   [switch]$UninstallAutoResume
@@ -47,7 +49,7 @@ if ($InstallAutoResume) {
   # reboot the run continues as soon as someone logs in. Removed again with
   # -UninstallAutoResume, and harmless once the run is complete (it exits 0).
   $action = New-ScheduledTaskAction -Execute "powershell.exe" `
-    -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`"" `
+    -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`" -Config `"$Config`"" `
     -WorkingDirectory $Repo
   # At logon (power cut, reboot) AND every 5 minutes (anything that kills the
   # run). A second copy is never started: the task ignores a new instance while
@@ -72,7 +74,7 @@ $env:OLLAMA_HOST = "http://127.0.0.1:11434"
 $retriesOnFailedUnits = 0
 $first = $true
 while ($true) {
-  $runArgs = @("-m", "experiments.competitor_benchmark", "run")
+  $runArgs = @("-m", "experiments.competitor_benchmark", "run", "--config", $Config)
   if ($New -and $first) { $runArgs += "--new" }
   $first = $false
   "`n==== $(Get-Date -Format s) starting: python $($runArgs -join ' ')" | Tee-Object -Variable hdr | Write-Host; $hdr | Out-File -FilePath $Log -Append -Encoding utf8

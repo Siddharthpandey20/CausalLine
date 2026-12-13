@@ -4102,3 +4102,26 @@ drift, while separate single-request instances measured **24/24 identical**
 outputs against a single instance, at 2.05x throughput; three instances fill
 16.2 of 20 GB. A per-placement limiter (the industry runner's design) would let
 three workers jointly exceed Gemini's 10 RPM, which set the last campaign's pace.
+
+## D-097 — A stress run: every attack lands, six methods, llama3 only
+
+**Decision.** A second competitor run (`configs/competitor_stress.json`) with
+(1) "stress" profiles: every architecture's shared store poisoned (every memory
+key) plus documents and hand-offs, aimed at one facility's code, so many agents
+are exposed and few influenced; (2) a landing gate that re-draws a placement
+(up to 6 variants) when the model ignored the attack, logging every attempt;
+(3) a hand-off payload as explicit as the document one; (4) two more
+competitors, checkpoint rollback (AgentRewind arXiv 2608.14380, LangGraph
+time travel) and agent quarantine (ESC-CR arXiv 2609.26072; our B2 rule);
+(5) llama3 on three local instances only.
+
+**Why.** The realistic run landed the attack in 14/35 placements (D and E
+never: the old hand-off payload is vaguer than the document one, D 2/9 and E
+4/9 in the industry campaign), so 21 placements were arithmetic ties. A
+recovery comparison needs contamination to recover from.
+
+**Consequence, and what must be disclosed.** The stress profiles are chosen to
+separate the methods: they maximise exposure without influence, the regime the
+methods disagree on. The paper reports them as a stress test beside the
+unselected realistic run (`COMPETITOR_RESULTS_20261213T114934Z-e8cf3aca.md`),
+together with the landing rate across all attempts, never instead of it.
