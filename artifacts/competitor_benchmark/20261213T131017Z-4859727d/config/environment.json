@@ -1,0 +1,33 @@
+{
+ "first_started_at": "2026-12-13T13:10:17.694236+00:00",
+ "provider_shares_applied": [
+  1,
+  0,
+  0
+ ],
+ "python": "3.14.8",
+ "run_id": "20261213T131017Z-4859727d",
+ "starts": [
+  {
+   "at": "2026-12-13T13:10:17.694250+00:00",
+   "git_commit": "4859727d6ecb4858e9f204ccaad01a7f8d5c4eb3",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T13:11:16.680952+00:00",
+   "git_commit": "4859727d6ecb4858e9f204ccaad01a7f8d5c4eb3",
+   "git_dirty": true
+  },
+  {
+   "at": "2026-12-13T13:16:17.766451+00:00",
+   "git_commit": "7614a04b06c968b4e15d48b28d4d2b3a067a7088",
+   "git_dirty": false
+  },
+  {
+   "at": "2026-12-13T13:21:17.766861+00:00",
+   "git_commit": "7614a04b06c968b4e15d48b28d4d2b3a067a7088",
+   "git_dirty": false
+  }
+ ],
+ "stub": false
+}

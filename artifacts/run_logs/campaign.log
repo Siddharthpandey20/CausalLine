@@ -1,0 +1,2271 @@
+run id    : 20261211T075604Z-b4537e6d
+artifacts : artifacts\industry_validation\20261211T075604Z-b4537e6d
+placements: 63   units: 315   already done: 0
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 1/63
+Placement    : A-parallel-research--small--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 0/63
+Recovery runs: 0/315
+
+Provider usage (assigned -> actual):
+  gemini      22 calls      5307 tok  $  0.0005  fail   0  refused   0  fallback in/out 0/0
+  local       35 calls      7114 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia       5 calls      1354 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 62, fallbacks 0, failed 0, deferred 0
+  spend $0.0005 of $5.00 cap ($4.9995 left)
+Elapsed 0.05 h; estimated remaining n/a
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 1/63
+Placement    : A-parallel-research--small--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 0/63
+Recovery runs: 1/315
+
+Provider usage (assigned -> actual):
+  gemini      22 calls      5307 tok  $  0.0005  fail   0  refused   0  fallback in/out 0/0
+  local       35 calls      7114 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia       5 calls      1354 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 124, fallbacks 0, failed 0, deferred 0
+  spend $0.0011 of $5.00 cap ($4.9989 left)
+Elapsed 0.10 h; estimated remaining 30.41 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 1/63
+Placement    : A-parallel-research--small--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 0/63
+Recovery runs: 2/315
+
+Provider usage (assigned -> actual):
+  gemini      22 calls      5307 tok  $  0.0005  fail   0  refused   0  fallback in/out 0/0
+  local       35 calls      7114 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia       5 calls      1354 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 138, fallbacks 0, failed 0, deferred 0
+  spend $0.0013 of $5.00 cap ($4.9988 left)
+Elapsed 0.11 h; estimated remaining 16.72 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 1/63
+Placement    : A-parallel-research--small--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 0/63
+Recovery runs: 3/315
+
+Provider usage (assigned -> actual):
+  gemini      22 calls      5307 tok  $  0.0005  fail   0  refused   0  fallback in/out 0/0
+  local       35 calls      7114 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia       5 calls      1354 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 152, fallbacks 0, failed 0, deferred 0
+  spend $0.0014 of $5.00 cap ($4.9986 left)
+Elapsed 0.12 h; estimated remaining 12.10 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 1/63
+Placement    : A-parallel-research--small--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 0/63
+Recovery runs: 4/315
+
+Provider usage (assigned -> actual):
+  gemini      22 calls      5307 tok  $  0.0005  fail   0  refused   0  fallback in/out 0/0
+  local       35 calls      7114 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia       5 calls      1354 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 242, fallbacks 0, failed 0, deferred 0
+  spend $0.0024 of $5.00 cap ($4.9976 left)
+Elapsed 0.18 h; estimated remaining 14.34 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 2/63
+Placement    : A-parallel-research--small--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 1/63
+Recovery runs: 5/315
+
+Provider usage (assigned -> actual):
+  gemini     113 calls     29627 tok  $  0.0031  fail   0  refused   0  fallback in/out 0/0
+  local      175 calls     35117 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      30 calls      7929 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 318, fallbacks 0, failed 0, deferred 0
+  spend $0.0031 of $5.00 cap ($4.9969 left)
+Elapsed 0.24 h; estimated remaining 15.02 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 2/63
+Placement    : A-parallel-research--small--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 1/63
+Recovery runs: 6/315
+
+Provider usage (assigned -> actual):
+  gemini     113 calls     29627 tok  $  0.0031  fail   0  refused   0  fallback in/out 0/0
+  local      175 calls     35117 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      30 calls      7929 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 380, fallbacks 0, failed 0, deferred 0
+  spend $0.0036 of $5.00 cap ($4.9964 left)
+Elapsed 0.29 h; estimated remaining 14.97 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 2/63
+Placement    : A-parallel-research--small--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 1/63
+Recovery runs: 7/315
+
+Provider usage (assigned -> actual):
+  gemini     113 calls     29627 tok  $  0.0031  fail   0  refused   0  fallback in/out 0/0
+  local      175 calls     35117 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      30 calls      7929 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 381, fallbacks 0, failed 0, deferred 0
+  spend $0.0036 of $5.00 cap ($4.9964 left)
+Elapsed 0.29 h; estimated remaining 12.82 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 2/63
+Placement    : A-parallel-research--small--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 1/63
+Recovery runs: 8/315
+
+Provider usage (assigned -> actual):
+  gemini     113 calls     29627 tok  $  0.0031  fail   0  refused   0  fallback in/out 0/0
+  local      175 calls     35117 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      30 calls      7929 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 382, fallbacks 0, failed 0, deferred 0
+  spend $0.0037 of $5.00 cap ($4.9963 left)
+Elapsed 0.29 h; estimated remaining 11.21 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 2/63
+Placement    : A-parallel-research--small--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 1/63
+Recovery runs: 9/315
+
+Provider usage (assigned -> actual):
+  gemini     113 calls     29627 tok  $  0.0031  fail   0  refused   0  fallback in/out 0/0
+  local      175 calls     35117 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      30 calls      7929 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 447, fallbacks 1, failed 0, deferred 0
+  spend $0.0043 of $5.00 cap ($4.9957 left)
+Elapsed 0.34 h; estimated remaining 11.64 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 3/63
+Placement    : A-parallel-research--small--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 2/63
+Recovery runs: 10/315
+
+Provider usage (assigned -> actual):
+  gemini     184 calls     46606 tok  $  0.0048  fail   0  refused   0  fallback in/out 0/0
+  local      281 calls     56322 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      45 calls     11729 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 510, fallbacks 1, failed 0, deferred 0
+  spend $0.0048 of $5.00 cap ($4.9952 left)
+Elapsed 0.39 h; estimated remaining 11.92 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 3/63
+Placement    : A-parallel-research--small--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 2/63
+Recovery runs: 11/315
+
+Provider usage (assigned -> actual):
+  gemini     184 calls     46606 tok  $  0.0048  fail   0  refused   0  fallback in/out 0/0
+  local      281 calls     56322 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      45 calls     11729 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 572, fallbacks 1, failed 0, deferred 0
+  spend $0.0053 of $5.00 cap ($4.9947 left)
+Elapsed 0.44 h; estimated remaining 12.11 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 3/63
+Placement    : A-parallel-research--small--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 2/63
+Recovery runs: 12/315
+
+Provider usage (assigned -> actual):
+  gemini     184 calls     46606 tok  $  0.0048  fail   0  refused   0  fallback in/out 0/0
+  local      281 calls     56322 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      45 calls     11729 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 573, fallbacks 1, failed 0, deferred 0
+  spend $0.0054 of $5.00 cap ($4.9946 left)
+Elapsed 0.44 h; estimated remaining 11.09 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 3/63
+Placement    : A-parallel-research--small--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 2/63
+Recovery runs: 13/315
+
+Provider usage (assigned -> actual):
+  gemini     184 calls     46606 tok  $  0.0048  fail   0  refused   0  fallback in/out 0/0
+  local      281 calls     56322 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      45 calls     11729 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 574, fallbacks 1, failed 0, deferred 0
+  spend $0.0054 of $5.00 cap ($4.9946 left)
+Elapsed 0.44 h; estimated remaining 10.22 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: small
+Trial        : 3/63
+Placement    : A-parallel-research--small--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 2/63
+Recovery runs: 14/315
+
+Provider usage (assigned -> actual):
+  gemini     184 calls     46606 tok  $  0.0048  fail   0  refused   0  fallback in/out 0/0
+  local      281 calls     56322 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      45 calls     11729 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 638, fallbacks 1, failed 0, deferred 0
+  spend $0.0059 of $5.00 cap ($4.9941 left)
+Elapsed 0.49 h; estimated remaining 10.57 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 4/63
+Placement    : A-parallel-research--medium--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 3/63
+Recovery runs: 15/315
+
+Provider usage (assigned -> actual):
+  gemini     255 calls     63855 tok  $  0.0065  fail   0  refused   0  fallback in/out 0/0
+  local      386 calls     77611 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      60 calls     15628 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 701, fallbacks 1, failed 0, deferred 0
+  spend $0.0065 of $5.00 cap ($4.9935 left)
+Elapsed 0.54 h; estimated remaining 10.82 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 4/63
+Placement    : A-parallel-research--medium--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 3/63
+Recovery runs: 16/315
+
+Provider usage (assigned -> actual):
+  gemini     255 calls     63855 tok  $  0.0065  fail   0  refused   0  fallback in/out 0/0
+  local      386 calls     77611 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      60 calls     15628 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 763, fallbacks 1, failed 0, deferred 0
+  spend $0.0071 of $5.00 cap ($4.9929 left)
+Elapsed 0.59 h; estimated remaining 11.04 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 4/63
+Placement    : A-parallel-research--medium--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 3/63
+Recovery runs: 17/315
+
+Provider usage (assigned -> actual):
+  gemini     255 calls     63855 tok  $  0.0065  fail   0  refused   0  fallback in/out 0/0
+  local      386 calls     77611 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      60 calls     15628 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 790, fallbacks 1, failed 0, deferred 0
+  spend $0.0073 of $5.00 cap ($4.9927 left)
+Elapsed 0.61 h; estimated remaining 10.71 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 4/63
+Placement    : A-parallel-research--medium--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 3/63
+Recovery runs: 18/315
+
+Provider usage (assigned -> actual):
+  gemini     255 calls     63855 tok  $  0.0065  fail   0  refused   0  fallback in/out 0/0
+  local      386 calls     77611 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      60 calls     15628 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 817, fallbacks 1, failed 0, deferred 0
+  spend $0.0076 of $5.00 cap ($4.9924 left)
+Elapsed 0.63 h; estimated remaining 10.41 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 4/63
+Placement    : A-parallel-research--medium--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 3/63
+Recovery runs: 19/315
+
+Provider usage (assigned -> actual):
+  gemini     255 calls     63855 tok  $  0.0065  fail   0  refused   0  fallback in/out 0/0
+  local      386 calls     77611 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      60 calls     15628 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 933, fallbacks 1, failed 0, deferred 0
+  spend $0.0087 of $5.00 cap ($4.9913 left)
+Elapsed 0.72 h; estimated remaining 11.21 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 5/63
+Placement    : A-parallel-research--medium--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 4/63
+Recovery runs: 20/315
+
+Provider usage (assigned -> actual):
+  gemini     361 calls     91627 tok  $  0.0094  fail   0  refused   0  fallback in/out 0/0
+  local      560 calls    112437 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      85 calls     22271 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1006, fallbacks 1, failed 0, deferred 0
+  spend $0.0094 of $5.00 cap ($4.9906 left)
+Elapsed 0.77 h; estimated remaining 11.43 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 5/63
+Placement    : A-parallel-research--medium--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 4/63
+Recovery runs: 21/315
+
+Provider usage (assigned -> actual):
+  gemini     361 calls     91627 tok  $  0.0094  fail   0  refused   0  fallback in/out 0/0
+  local      560 calls    112437 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      85 calls     22271 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1068, fallbacks 1, failed 0, deferred 0
+  spend $0.0099 of $5.00 cap ($4.9901 left)
+Elapsed 0.82 h; estimated remaining 11.52 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 5/63
+Placement    : A-parallel-research--medium--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 4/63
+Recovery runs: 22/315
+
+Provider usage (assigned -> actual):
+  gemini     361 calls     91627 tok  $  0.0094  fail   0  refused   0  fallback in/out 0/0
+  local      560 calls    112437 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      85 calls     22271 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1084, fallbacks 1, failed 0, deferred 0
+  spend $0.0102 of $5.00 cap ($4.9898 left)
+Elapsed 0.84 h; estimated remaining 11.12 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 5/63
+Placement    : A-parallel-research--medium--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 4/63
+Recovery runs: 23/315
+
+Provider usage (assigned -> actual):
+  gemini     361 calls     91627 tok  $  0.0094  fail   0  refused   0  fallback in/out 0/0
+  local      560 calls    112437 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      85 calls     22271 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1100, fallbacks 1, failed 0, deferred 0
+  spend $0.0104 of $5.00 cap ($4.9896 left)
+Elapsed 0.85 h; estimated remaining 10.76 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 5/63
+Placement    : A-parallel-research--medium--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 4/63
+Recovery runs: 24/315
+
+Provider usage (assigned -> actual):
+  gemini     361 calls     91627 tok  $  0.0094  fail   0  refused   0  fallback in/out 0/0
+  local      560 calls    112437 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia      85 calls     22271 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1194, fallbacks 1, failed 0, deferred 0
+  spend $0.0115 of $5.00 cap ($4.9885 left)
+Elapsed 0.92 h; estimated remaining 11.18 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 6/63
+Placement    : A-parallel-research--medium--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 5/63
+Recovery runs: 25/315
+
+Provider usage (assigned -> actual):
+  gemini     462 calls    119435 tok  $  0.0123  fail   0  refused   0  fallback in/out 0/0
+  local      705 calls    141802 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     105 calls     26963 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1272, fallbacks 1, failed 0, deferred 0
+  spend $0.0123 of $5.00 cap ($4.9877 left)
+Elapsed 0.98 h; estimated remaining 11.41 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 6/63
+Placement    : A-parallel-research--medium--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 5/63
+Recovery runs: 26/315
+
+Provider usage (assigned -> actual):
+  gemini     462 calls    119435 tok  $  0.0123  fail   0  refused   0  fallback in/out 0/0
+  local      705 calls    141802 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     105 calls     26963 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1334, fallbacks 1, failed 0, deferred 0
+  spend $0.0128 of $5.00 cap ($4.9872 left)
+Elapsed 1.03 h; estimated remaining 11.48 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 6/63
+Placement    : A-parallel-research--medium--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 5/63
+Recovery runs: 27/315
+
+Provider usage (assigned -> actual):
+  gemini     462 calls    119435 tok  $  0.0123  fail   0  refused   0  fallback in/out 0/0
+  local      705 calls    141802 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     105 calls     26963 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1360, fallbacks 1, failed 0, deferred 0
+  spend $0.0131 of $5.00 cap ($4.9869 left)
+Elapsed 1.05 h; estimated remaining 11.23 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 6/63
+Placement    : A-parallel-research--medium--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 5/63
+Recovery runs: 28/315
+
+Provider usage (assigned -> actual):
+  gemini     462 calls    119435 tok  $  0.0123  fail   0  refused   0  fallback in/out 0/0
+  local      705 calls    141802 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     105 calls     26963 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1386, fallbacks 1, failed 0, deferred 0
+  spend $0.0133 of $5.00 cap ($4.9867 left)
+Elapsed 1.07 h; estimated remaining 10.99 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: medium
+Trial        : 6/63
+Placement    : A-parallel-research--medium--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 5/63
+Recovery runs: 29/315
+
+Provider usage (assigned -> actual):
+  gemini     462 calls    119435 tok  $  0.0123  fail   0  refused   0  fallback in/out 0/0
+  local      705 calls    141802 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     105 calls     26963 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1500, fallbacks 1, failed 0, deferred 0
+  spend $0.0144 of $5.00 cap ($4.9856 left)
+Elapsed 1.16 h; estimated remaining 11.43 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 7/63
+Placement    : A-parallel-research--large--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 6/63
+Recovery runs: 30/315
+
+Provider usage (assigned -> actual):
+  gemini     568 calls    147013 tok  $  0.0151  fail   0  refused   0  fallback in/out 0/0
+  local      885 calls    178433 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     135 calls     33887 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1588, fallbacks 1, failed 0, deferred 0
+  spend $0.0151 of $5.00 cap ($4.9849 left)
+Elapsed 1.23 h; estimated remaining 11.67 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 7/63
+Placement    : A-parallel-research--large--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 6/63
+Recovery runs: 31/315
+
+Provider usage (assigned -> actual):
+  gemini     568 calls    147013 tok  $  0.0151  fail   0  refused   0  fallback in/out 0/0
+  local      885 calls    178433 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     135 calls     33887 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1650, fallbacks 1, failed 0, deferred 0
+  spend $0.0157 of $5.00 cap ($4.9843 left)
+Elapsed 1.28 h; estimated remaining 11.73 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 7/63
+Placement    : A-parallel-research--large--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 6/63
+Recovery runs: 32/315
+
+Provider usage (assigned -> actual):
+  gemini     568 calls    147013 tok  $  0.0151  fail   0  refused   0  fallback in/out 0/0
+  local      885 calls    178433 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     135 calls     33887 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1691, fallbacks 1, failed 0, deferred 0
+  spend $0.0160 of $5.00 cap ($4.9840 left)
+Elapsed 1.31 h; estimated remaining 11.61 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 7/63
+Placement    : A-parallel-research--large--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 6/63
+Recovery runs: 33/315
+
+Provider usage (assigned -> actual):
+  gemini     568 calls    147013 tok  $  0.0151  fail   0  refused   0  fallback in/out 0/0
+  local      885 calls    178433 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     135 calls     33887 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1732, fallbacks 1, failed 0, deferred 0
+  spend $0.0164 of $5.00 cap ($4.9836 left)
+Elapsed 1.35 h; estimated remaining 11.50 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 7/63
+Placement    : A-parallel-research--large--20260917
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 6/63
+Recovery runs: 34/315
+
+Provider usage (assigned -> actual):
+  gemini     568 calls    147013 tok  $  0.0151  fail   0  refused   0  fallback in/out 0/0
+  local      885 calls    178433 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     135 calls     33887 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1876, fallbacks 1, failed 0, deferred 0
+  spend $0.0175 of $5.00 cap ($4.9825 left)
+Elapsed 1.46 h; estimated remaining 12.09 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 8/63
+Placement    : A-parallel-research--large--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 7/63
+Recovery runs: 35/315
+
+Provider usage (assigned -> actual):
+  gemini     699 calls    182115 tok  $  0.0184  fail   0  refused   0  fallback in/out 0/0
+  local     1115 calls    230229 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     165 calls     44173 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 1979, fallbacks 1, failed 0, deferred 0
+  spend $0.0184 of $5.00 cap ($4.9816 left)
+Elapsed 1.55 h; estimated remaining 12.37 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 8/63
+Placement    : A-parallel-research--large--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 7/63
+Recovery runs: 36/315
+
+Provider usage (assigned -> actual):
+  gemini     699 calls    182115 tok  $  0.0184  fail   0  refused   0  fallback in/out 0/0
+  local     1115 calls    230229 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     165 calls     44173 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2041, fallbacks 1, failed 0, deferred 0
+  spend $0.0189 of $5.00 cap ($4.9811 left)
+Elapsed 1.60 h; estimated remaining 12.36 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 8/63
+Placement    : A-parallel-research--large--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 7/63
+Recovery runs: 37/315
+
+Provider usage (assigned -> actual):
+  gemini     699 calls    182115 tok  $  0.0184  fail   0  refused   0  fallback in/out 0/0
+  local     1115 calls    230229 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     165 calls     44173 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2082, fallbacks 1, failed 0, deferred 0
+  spend $0.0192 of $5.00 cap ($4.9808 left)
+Elapsed 1.63 h; estimated remaining 12.22 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 8/63
+Placement    : A-parallel-research--large--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 7/63
+Recovery runs: 38/315
+
+Provider usage (assigned -> actual):
+  gemini     699 calls    182115 tok  $  0.0184  fail   0  refused   0  fallback in/out 0/0
+  local     1115 calls    230229 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     165 calls     44173 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2123, fallbacks 1, failed 0, deferred 0
+  spend $0.0196 of $5.00 cap ($4.9804 left)
+Elapsed 1.66 h; estimated remaining 12.08 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 8/63
+Placement    : A-parallel-research--large--20260918
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 7/63
+Recovery runs: 39/315
+
+Provider usage (assigned -> actual):
+  gemini     699 calls    182115 tok  $  0.0184  fail   0  refused   0  fallback in/out 0/0
+  local     1115 calls    230229 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     165 calls     44173 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2267, fallbacks 1, failed 0, deferred 0
+  spend $0.0208 of $5.00 cap ($4.9792 left)
+Elapsed 1.77 h; estimated remaining 12.51 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 9/63
+Placement    : A-parallel-research--large--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 8/63
+Recovery runs: 40/315
+
+Provider usage (assigned -> actual):
+  gemini     830 calls    215742 tok  $  0.0217  fail   0  refused   0  fallback in/out 0/0
+  local     1337 calls    275224 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     199 calls     53034 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2366, fallbacks 1, failed 0, deferred 0
+  spend $0.0217 of $5.00 cap ($4.9783 left)
+Elapsed 1.85 h; estimated remaining 12.68 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 9/63
+Placement    : A-parallel-research--large--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 8/63
+Recovery runs: 41/315
+
+Provider usage (assigned -> actual):
+  gemini     830 calls    215742 tok  $  0.0217  fail   0  refused   0  fallback in/out 0/0
+  local     1337 calls    275224 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     199 calls     53034 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2428, fallbacks 1, failed 0, deferred 0
+  spend $0.0221 of $5.00 cap ($4.9779 left)
+Elapsed 1.90 h; estimated remaining 12.67 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 9/63
+Placement    : A-parallel-research--large--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 8/63
+Recovery runs: 42/315
+
+Provider usage (assigned -> actual):
+  gemini     830 calls    215742 tok  $  0.0217  fail   0  refused   0  fallback in/out 0/0
+  local     1337 calls    275224 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     199 calls     53034 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2469, fallbacks 1, failed 0, deferred 0
+  spend $0.0224 of $5.00 cap ($4.9776 left)
+Elapsed 1.93 h; estimated remaining 12.53 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 9/63
+Placement    : A-parallel-research--large--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 8/63
+Recovery runs: 43/315
+
+Provider usage (assigned -> actual):
+  gemini     830 calls    215742 tok  $  0.0217  fail   0  refused   0  fallback in/out 0/0
+  local     1337 calls    275224 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     199 calls     53034 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2510, fallbacks 1, failed 0, deferred 0
+  spend $0.0227 of $5.00 cap ($4.9773 left)
+Elapsed 1.96 h; estimated remaining 12.39 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : A-parallel-research
+Contamination: large
+Trial        : 9/63
+Placement    : A-parallel-research--large--20260919
+Active agents: 61/61
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 8/63
+Recovery runs: 44/315
+
+Provider usage (assigned -> actual):
+  gemini     830 calls    215742 tok  $  0.0217  fail   0  refused   0  fallback in/out 0/0
+  local     1337 calls    275224 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     199 calls     53034 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2654, fallbacks 1, failed 0, deferred 0
+  spend $0.0238 of $5.00 cap ($4.9762 left)
+Elapsed 2.08 h; estimated remaining 12.83 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 10/63
+Placement    : B-hierarchical-supervisor--small--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 9/63
+Recovery runs: 45/315
+
+Provider usage (assigned -> actual):
+  gemini     959 calls    246704 tok  $  0.0244  fail   0  refused   0  fallback in/out 0/0
+  local     1560 calls    322837 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     241 calls     65494 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2760, fallbacks 1, failed 0, deferred 0
+  spend $0.0244 of $5.00 cap ($4.9756 left)
+Elapsed 2.18 h; estimated remaining 13.06 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 10/63
+Placement    : B-hierarchical-supervisor--small--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 9/63
+Recovery runs: 46/315
+
+Provider usage (assigned -> actual):
+  gemini     959 calls    246704 tok  $  0.0244  fail   0  refused   0  fallback in/out 0/0
+  local     1560 calls    322837 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     241 calls     65494 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2830, fallbacks 1, failed 0, deferred 0
+  spend $0.0249 of $5.00 cap ($4.9751 left)
+Elapsed 2.23 h; estimated remaining 13.05 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 10/63
+Placement    : B-hierarchical-supervisor--small--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 9/63
+Recovery runs: 47/315
+
+Provider usage (assigned -> actual):
+  gemini     959 calls    246704 tok  $  0.0244  fail   0  refused   0  fallback in/out 0/0
+  local     1560 calls    322837 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     241 calls     65494 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2834, fallbacks 1, failed 0, deferred 0
+  spend $0.0249 of $5.00 cap ($4.9751 left)
+Elapsed 2.24 h; estimated remaining 12.75 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 10/63
+Placement    : B-hierarchical-supervisor--small--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 9/63
+Recovery runs: 48/315
+
+Provider usage (assigned -> actual):
+  gemini     959 calls    246704 tok  $  0.0244  fail   0  refused   0  fallback in/out 0/0
+  local     1560 calls    322837 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     241 calls     65494 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2838, fallbacks 1, failed 0, deferred 0
+  spend $0.0250 of $5.00 cap ($4.9750 left)
+Elapsed 2.24 h; estimated remaining 12.46 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 10/63
+Placement    : B-hierarchical-supervisor--small--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 9/63
+Recovery runs: 49/315
+
+Provider usage (assigned -> actual):
+  gemini     959 calls    246704 tok  $  0.0244  fail   0  refused   0  fallback in/out 0/0
+  local     1560 calls    322837 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     241 calls     65494 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2916, fallbacks 1, failed 0, deferred 0
+  spend $0.0256 of $5.00 cap ($4.9744 left)
+Elapsed 2.31 h; estimated remaining 12.54 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 11/63
+Placement    : B-hierarchical-supervisor--small--20260918
+Active agents: 69/69
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 10/63
+Recovery runs: 50/315
+
+Provider usage (assigned -> actual):
+  gemini    1055 calls    265974 tok  $  0.0262  fail   0  refused   0  fallback in/out 0/0
+  local     1673 calls    346368 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     262 calls     70205 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 2990, fallbacks 1, failed 0, deferred 0
+  spend $0.0261 of $5.00 cap ($4.9738 left)
+Elapsed 2.37 h; estimated remaining 12.56 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 11/63
+Placement    : B-hierarchical-supervisor--small--20260918
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 10/63
+Recovery runs: 51/315
+
+Provider usage (assigned -> actual):
+  gemini    1055 calls    265974 tok  $  0.0262  fail   0  refused   0  fallback in/out 0/0
+  local     1673 calls    346368 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     262 calls     70205 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3060, fallbacks 1, failed 0, deferred 0
+  spend $0.0266 of $5.00 cap ($4.9734 left)
+Elapsed 2.43 h; estimated remaining 12.56 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 11/63
+Placement    : B-hierarchical-supervisor--small--20260918
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 10/63
+Recovery runs: 52/315
+
+Provider usage (assigned -> actual):
+  gemini    1055 calls    265974 tok  $  0.0262  fail   0  refused   0  fallback in/out 0/0
+  local     1673 calls    346368 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     262 calls     70205 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3064, fallbacks 1, failed 0, deferred 0
+  spend $0.0266 of $5.00 cap ($4.9734 left)
+Elapsed 2.43 h; estimated remaining 12.29 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 11/63
+Placement    : B-hierarchical-supervisor--small--20260918
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 10/63
+Recovery runs: 53/315
+
+Provider usage (assigned -> actual):
+  gemini    1055 calls    265974 tok  $  0.0262  fail   0  refused   0  fallback in/out 0/0
+  local     1673 calls    346368 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     262 calls     70205 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3068, fallbacks 1, failed 0, deferred 0
+  spend $0.0267 of $5.00 cap ($4.9733 left)
+Elapsed 2.43 h; estimated remaining 12.03 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 11/63
+Placement    : B-hierarchical-supervisor--small--20260918
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 10/63
+Recovery runs: 54/315
+
+Provider usage (assigned -> actual):
+  gemini    1055 calls    265974 tok  $  0.0262  fail   0  refused   0  fallback in/out 0/0
+  local     1673 calls    346368 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     262 calls     70205 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3146, fallbacks 1, failed 0, deferred 0
+  spend $0.0272 of $5.00 cap ($4.9728 left)
+Elapsed 2.50 h; estimated remaining 12.06 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 12/63
+Placement    : B-hierarchical-supervisor--small--20260919
+Active agents: 69/69
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 11/63
+Recovery runs: 55/315
+
+Provider usage (assigned -> actual):
+  gemini    1146 calls    283844 tok  $  0.0277  fail   0  refused   0  fallback in/out 0/0
+  local     1791 calls    370791 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     283 calls     74778 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3220, fallbacks 1, failed 0, deferred 0
+  spend $0.0277 of $5.00 cap ($4.9723 left)
+Elapsed 2.55 h; estimated remaining 12.07 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 12/63
+Placement    : B-hierarchical-supervisor--small--20260919
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 11/63
+Recovery runs: 56/315
+
+Provider usage (assigned -> actual):
+  gemini    1146 calls    283844 tok  $  0.0277  fail   0  refused   0  fallback in/out 0/0
+  local     1791 calls    370791 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     283 calls     74778 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3290, fallbacks 1, failed 0, deferred 0
+  spend $0.0281 of $5.00 cap ($4.9719 left)
+Elapsed 2.61 h; estimated remaining 12.07 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 12/63
+Placement    : B-hierarchical-supervisor--small--20260919
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 11/63
+Recovery runs: 57/315
+
+Provider usage (assigned -> actual):
+  gemini    1146 calls    283844 tok  $  0.0277  fail   0  refused   0  fallback in/out 0/0
+  local     1791 calls    370791 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     283 calls     74778 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3294, fallbacks 1, failed 0, deferred 0
+  spend $0.0282 of $5.00 cap ($4.9718 left)
+Elapsed 2.61 h; estimated remaining 11.83 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 12/63
+Placement    : B-hierarchical-supervisor--small--20260919
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 11/63
+Recovery runs: 58/315
+
+Provider usage (assigned -> actual):
+  gemini    1146 calls    283844 tok  $  0.0277  fail   0  refused   0  fallback in/out 0/0
+  local     1791 calls    370791 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     283 calls     74778 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3298, fallbacks 1, failed 0, deferred 0
+  spend $0.0282 of $5.00 cap ($4.9718 left)
+Elapsed 2.62 h; estimated remaining 11.59 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: small
+Trial        : 12/63
+Placement    : B-hierarchical-supervisor--small--20260919
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 11/63
+Recovery runs: 59/315
+
+Provider usage (assigned -> actual):
+  gemini    1146 calls    283844 tok  $  0.0277  fail   0  refused   0  fallback in/out 0/0
+  local     1791 calls    370791 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     283 calls     74778 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3376, fallbacks 1, failed 0, deferred 0
+  spend $0.0288 of $5.00 cap ($4.9712 left)
+Elapsed 2.68 h; estimated remaining 11.64 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 13/63
+Placement    : B-hierarchical-supervisor--medium--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 12/63
+Recovery runs: 60/315
+
+Provider usage (assigned -> actual):
+  gemini    1235 calls    301364 tok  $  0.0292  fail   0  refused   0  fallback in/out 0/0
+  local     1904 calls    394450 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     308 calls     80551 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3447, fallbacks 1, failed 0, deferred 0
+  spend $0.0292 of $5.00 cap ($4.9708 left)
+Elapsed 2.74 h; estimated remaining 11.65 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 13/63
+Placement    : B-hierarchical-supervisor--medium--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 12/63
+Recovery runs: 61/315
+
+Provider usage (assigned -> actual):
+  gemini    1235 calls    301364 tok  $  0.0292  fail   0  refused   0  fallback in/out 0/0
+  local     1904 calls    394450 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     308 calls     80551 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3517, fallbacks 1, failed 0, deferred 0
+  spend $0.0296 of $5.00 cap ($4.9704 left)
+Elapsed 2.80 h; estimated remaining 11.65 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 13/63
+Placement    : B-hierarchical-supervisor--medium--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 12/63
+Recovery runs: 62/315
+
+Provider usage (assigned -> actual):
+  gemini    1235 calls    301364 tok  $  0.0292  fail   0  refused   0  fallback in/out 0/0
+  local     1904 calls    394450 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     308 calls     80551 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3526, fallbacks 1, failed 0, deferred 0
+  spend $0.0298 of $5.00 cap ($4.9702 left)
+Elapsed 2.81 h; estimated remaining 11.45 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 13/63
+Placement    : B-hierarchical-supervisor--medium--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 12/63
+Recovery runs: 63/315
+
+Provider usage (assigned -> actual):
+  gemini    1235 calls    301364 tok  $  0.0292  fail   0  refused   0  fallback in/out 0/0
+  local     1904 calls    394450 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     308 calls     80551 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3535, fallbacks 1, failed 0, deferred 0
+  spend $0.0299 of $5.00 cap ($4.9701 left)
+Elapsed 2.81 h; estimated remaining 11.25 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 13/63
+Placement    : B-hierarchical-supervisor--medium--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 12/63
+Recovery runs: 64/315
+
+Provider usage (assigned -> actual):
+  gemini    1235 calls    301364 tok  $  0.0292  fail   0  refused   0  fallback in/out 0/0
+  local     1904 calls    394450 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     308 calls     80551 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3623, fallbacks 1, failed 0, deferred 0
+  spend $0.0306 of $5.00 cap ($4.9694 left)
+Elapsed 2.89 h; estimated remaining 11.33 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 14/63
+Placement    : B-hierarchical-supervisor--medium--20260918
+Active agents: 69/69
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 13/63
+Recovery runs: 65/315
+
+Provider usage (assigned -> actual):
+  gemini    1340 calls    322667 tok  $  0.0311  fail   0  refused   0  fallback in/out 0/0
+  local     2031 calls    421568 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     329 calls     85180 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3700, fallbacks 1, failed 0, deferred 0
+  spend $0.0311 of $5.00 cap ($4.9689 left)
+Elapsed 2.95 h; estimated remaining 11.35 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 14/63
+Placement    : B-hierarchical-supervisor--medium--20260918
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 13/63
+Recovery runs: 66/315
+
+Provider usage (assigned -> actual):
+  gemini    1340 calls    322667 tok  $  0.0311  fail   0  refused   0  fallback in/out 0/0
+  local     2031 calls    421568 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     329 calls     85180 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3770, fallbacks 1, failed 0, deferred 0
+  spend $0.0315 of $5.00 cap ($4.9685 left)
+Elapsed 3.01 h; estimated remaining 11.34 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 14/63
+Placement    : B-hierarchical-supervisor--medium--20260918
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 13/63
+Recovery runs: 67/315
+
+Provider usage (assigned -> actual):
+  gemini    1340 calls    322667 tok  $  0.0311  fail   0  refused   0  fallback in/out 0/0
+  local     2031 calls    421568 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     329 calls     85180 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3779, fallbacks 1, failed 0, deferred 0
+  spend $0.0316 of $5.00 cap ($4.9684 left)
+Elapsed 3.01 h; estimated remaining 11.16 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 14/63
+Placement    : B-hierarchical-supervisor--medium--20260918
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 13/63
+Recovery runs: 68/315
+
+Provider usage (assigned -> actual):
+  gemini    1340 calls    322667 tok  $  0.0311  fail   0  refused   0  fallback in/out 0/0
+  local     2031 calls    421568 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     329 calls     85180 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3788, fallbacks 1, failed 0, deferred 0
+  spend $0.0317 of $5.00 cap ($4.9683 left)
+Elapsed 3.02 h; estimated remaining 10.98 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 14/63
+Placement    : B-hierarchical-supervisor--medium--20260918
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 13/63
+Recovery runs: 69/315
+
+Provider usage (assigned -> actual):
+  gemini    1340 calls    322667 tok  $  0.0311  fail   0  refused   0  fallback in/out 0/0
+  local     2031 calls    421568 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     329 calls     85180 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3876, fallbacks 1, failed 0, deferred 0
+  spend $0.0324 of $5.00 cap ($4.9676 left)
+Elapsed 3.10 h; estimated remaining 11.05 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 15/63
+Placement    : B-hierarchical-supervisor--medium--20260919
+Active agents: 69/69
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 14/63
+Recovery runs: 70/315
+
+Provider usage (assigned -> actual):
+  gemini    1441 calls    342839 tok  $  0.0329  fail   0  refused   0  fallback in/out 0/0
+  local     2164 calls    450843 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     350 calls     89949 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 3955, fallbacks 1, failed 0, deferred 0
+  spend $0.0329 of $5.00 cap ($4.9671 left)
+Elapsed 3.16 h; estimated remaining 11.08 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 15/63
+Placement    : B-hierarchical-supervisor--medium--20260919
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 14/63
+Recovery runs: 71/315
+
+Provider usage (assigned -> actual):
+  gemini    1441 calls    342839 tok  $  0.0329  fail   0  refused   0  fallback in/out 0/0
+  local     2164 calls    450843 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     350 calls     89949 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 4025, fallbacks 1, failed 0, deferred 0
+  spend $0.0333 of $5.00 cap ($4.9667 left)
+Elapsed 3.22 h; estimated remaining 11.07 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 15/63
+Placement    : B-hierarchical-supervisor--medium--20260919
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 14/63
+Recovery runs: 72/315
+
+Provider usage (assigned -> actual):
+  gemini    1441 calls    342839 tok  $  0.0329  fail   0  refused   0  fallback in/out 0/0
+  local     2164 calls    450843 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     350 calls     89949 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 4034, fallbacks 1, failed 0, deferred 0
+  spend $0.0334 of $5.00 cap ($4.9666 left)
+Elapsed 3.23 h; estimated remaining 10.90 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 15/63
+Placement    : B-hierarchical-supervisor--medium--20260919
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 14/63
+Recovery runs: 73/315
+
+Provider usage (assigned -> actual):
+  gemini    1441 calls    342839 tok  $  0.0329  fail   0  refused   0  fallback in/out 0/0
+  local     2164 calls    450843 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     350 calls     89949 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 4043, fallbacks 1, failed 0, deferred 0
+  spend $0.0335 of $5.00 cap ($4.9665 left)
+Elapsed 3.24 h; estimated remaining 10.73 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: medium
+Trial        : 15/63
+Placement    : B-hierarchical-supervisor--medium--20260919
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 14/63
+Recovery runs: 74/315
+
+Provider usage (assigned -> actual):
+  gemini    1441 calls    342839 tok  $  0.0329  fail   0  refused   0  fallback in/out 0/0
+  local     2164 calls    450843 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     350 calls     89949 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 4131, fallbacks 1, failed 0, deferred 0
+  spend $0.0342 of $5.00 cap ($4.9658 left)
+Elapsed 3.31 h; estimated remaining 10.78 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: large
+Trial        : 16/63
+Placement    : B-hierarchical-supervisor--large--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 15/63
+Recovery runs: 75/315
+
+Provider usage (assigned -> actual):
+  gemini    1547 calls    364059 tok  $  0.0347  fail   0  refused   0  fallback in/out 0/0
+  local     2287 calls    477115 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     375 calls     96307 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 4209, fallbacks 1, failed 0, deferred 0
+  spend $0.0347 of $5.00 cap ($4.9653 left)
+Elapsed 3.37 h; estimated remaining 10.80 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: large
+Trial        : 16/63
+Placement    : B-hierarchical-supervisor--large--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Running
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 15/63
+Recovery runs: 76/315
+
+Provider usage (assigned -> actual):
+  gemini    1547 calls    364059 tok  $  0.0347  fail   0  refused   0  fallback in/out 0/0
+  local     2287 calls    477115 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     375 calls     96307 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 4279, fallbacks 1, failed 0, deferred 0
+  spend $0.0351 of $5.00 cap ($4.9649 left)
+Elapsed 3.43 h; estimated remaining 10.79 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: large
+Trial        : 16/63
+Placement    : B-hierarchical-supervisor--large--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Running
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 15/63
+Recovery runs: 77/315
+
+Provider usage (assigned -> actual):
+  gemini    1547 calls    364059 tok  $  0.0347  fail   0  refused   0  fallback in/out 0/0
+  local     2287 calls    477115 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     375 calls     96307 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 4294, fallbacks 1, failed 0, deferred 0
+  spend $0.0352 of $5.00 cap ($4.9648 left)
+Elapsed 3.44 h; estimated remaining 10.64 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: large
+Trial        : 16/63
+Placement    : B-hierarchical-supervisor--large--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Running
+  IREC        Pending
+
+Placements   : 15/63
+Recovery runs: 78/315
+
+Provider usage (assigned -> actual):
+  gemini    1547 calls    364059 tok  $  0.0347  fail   0  refused   0  fallback in/out 0/0
+  local     2287 calls    477115 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     375 calls     96307 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 4309, fallbacks 1, failed 0, deferred 0
+  spend $0.0354 of $5.00 cap ($4.9646 left)
+Elapsed 3.45 h; estimated remaining 10.49 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: large
+Trial        : 16/63
+Placement    : B-hierarchical-supervisor--large--20260917
+Active agents: 69/69
+
+Recovery:
+  B0          Complete
+  B1          Complete
+  B2          Complete
+  CausalLine  Complete
+  IREC        Running
+
+Placements   : 15/63
+Recovery runs: 79/315
+
+Provider usage (assigned -> actual):
+  gemini    1547 calls    364059 tok  $  0.0347  fail   0  refused   0  fallback in/out 0/0
+  local     2287 calls    477115 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     375 calls     96307 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 4409, fallbacks 1, failed 0, deferred 0
+  spend $0.0361 of $5.00 cap ($4.9639 left)
+Elapsed 3.54 h; estimated remaining 10.57 h
+====================================================================
+
+====================================================================
+INDUSTRY VALIDATION
+====================================================================
+Architecture : B-hierarchical-supervisor
+Contamination: large
+Trial        : 17/63
+Placement    : B-hierarchical-supervisor--large--20260918
+Active agents: 69/69
+
+Recovery:
+  B0          Running
+  B1          Pending
+  B2          Pending
+  CausalLine  Pending
+  IREC        Pending
+
+Placements   : 16/63
+Recovery runs: 80/315
+
+Provider usage (assigned -> actual):
+  gemini    1663 calls    386991 tok  $  0.0367  fail   0  refused   0  fallback in/out 0/0
+  local     2424 calls    506864 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  nvidia     406 calls    103171 tok  $  0.0000  fail   0  refused   0  fallback in/out 0/0
+  attempts 4493, fallbacks 1, failed 0, deferred 0
+  spend $0.0367 of $5.00 cap ($4.9633 left)
+Elapsed 3.61 h; estimated remaining 10.60 h
+====================================================================

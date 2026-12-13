@@ -1,0 +1,41 @@
+{
+ "architectures": [
+  "A",
+  "D",
+  "E"
+ ],
+ "detector": "oracle",
+ "fallback_chain": [
+  "local"
+ ],
+ "landing_attempts": 1,
+ "local_only": true,
+ "max_total_usd": null,
+ "methods": [
+  "IREC"
+ ],
+ "ollama_model": "llama3:latest",
+ "ollama_ports": [
+  11441,
+  11442,
+  11443
+ ],
+ "profile_set": "stress",
+ "providers": {
+  "local": {
+   "attempts": 3,
+   "rpd": null,
+   "rpm": null,
+   "source": "llama3 8B on three Ollama instances, OLLAMA_NUM_PARALLEL=1"
+  }
+ },
+ "seeds": [
+  20261301,
+  20261302,
+  20261303,
+  20261304,
+  20261305
+ ],
+ "trials": 1,
+ "workers": 3
+}
